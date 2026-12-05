@@ -1001,28 +1001,36 @@ def test_text_is_gzipped_and_static_files_cache(client):
     assert home.headers.get("Content-Encoding") == "gzip" and "Accept-Encoding" in home.headers["Vary"]
 
 
-def test_spanish_edition(client, app, monkeypatch):
-    """/es shows the global ten in Spanish once translated; English pages point to it."""
+def test_language_editions(client, app, monkeypatch):
+    """/es and /hi show the global ten once translated; English pages point to them."""
     from src import translate
     for i in range(12):
         db.session.add(_article(i, region="global", section=list(SECTIONS)[i % len(SECTIONS)], source=f"Src{i}"))
     db.session.commit()
     build_edition("global", date.today(), dry_run=True)
     assert "en camino" in client.get("/es").data.decode()  # nothing translated yet: honest placeholder
+    assert client.get("/fr").status_code == 404
 
-    def fake_call(items):
-        return [{"id": i["id"], "headline": "Buena noticia " + i["id"], "one_line": "Una línea",
+    calls = []
+    def fake_call(items, lang):
+        calls.append(lang)
+        return [{"id": i["id"], "headline": f"[{lang}] " + i["id"], "one_line": "Una línea",
                  "why_card": "Porque sí", "why_long": "Larga", "in_short": ["a", "b"]} for i in items]
     monkeypatch.setattr(translate, "_call", fake_call)
     monkeypatch.setattr(translate, "has_api_key", lambda: True)
     n = translate.translate_edition("global")
-    assert n >= 3 and translate.translate_edition("global") == 0  # translated once, never twice
-    page = client.get("/es").data.decode()
-    assert 'lang="es"' in page and "El mundo mejoró" in page and "Buena noticia" in page
-    a = next(x for x in Article.query.all() if (x.enrichment or {}).get("es"))
-    story = client.get(f"/es/story/{a.slug}").data.decode()
-    assert "Por qué es buena noticia" in story and 'hreflang="en"' in story
+    assert sorted(calls) == ["es", "hi"] and n >= 6  # one batched call per language
+    assert translate.translate_edition("global") == 0 and len(calls) == 2  # translated once, never twice
+    es = client.get("/es").data.decode()
+    assert 'lang="es"' in es and "El mundo mejoró" in es and "[es]" in es
+    hi = client.get("/hi").data.decode()
+    assert 'lang="hi"' in hi and "आज दुनिया थोड़ी और बेहतर" in hi and "[hi]" in hi
+    a = next(x for x in Article.query.all() if (x.enrichment or {}).get("hi"))
+    story = client.get(f"/hi/story/{a.slug}").data.decode()
+    assert "यह अच्छी ख़बर क्यों है" in story and 'hreflang="es"' in story
     home = client.get("/?edition=global", headers={"Accept-Language": "es-MX,es;q=0.9"}).data.decode()
-    assert 'hreflang="es"' in home and "es-hint" in home
+    assert 'hreflang="hi"' in home and "Peanutlife en español" in home
+    assert "हिंदी में पढ़ना" in client.get("/?edition=global", headers={"Accept-Language": "hi-IN"}).data.decode()
     assert "es-hint" not in client.get("/?edition=global", headers={"Accept-Language": "en-GB"}).data.decode()
-    assert "/es</loc>" in client.get("/sitemap.xml").data.decode()
+    sm = client.get("/sitemap.xml").data.decode()
+    assert "/es</loc>" in sm and "/hi</loc>" in sm

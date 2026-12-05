@@ -15,6 +15,7 @@ from src.editions import mood_sort, articles_by_ids, latest_edition, previous_ed
 from src.enrich import ENRICH_MODEL, STYLE_GUIDE, has_api_key
 from src.models.article import SECTIONS, SECTION_META, FEELINGS, Article, Feeling, Follow, Like, count_visit, thread_root, thread_for
 from src.models.user import db
+from src.i18n import LANGS, UI
 
 logger = logging.getLogger(__name__)
 site_bp = Blueprint("site", __name__, template_folder="../templates/site")
@@ -438,32 +439,30 @@ def story(slug):
                            thread=thread if len(thread) > 1 else [], root=root)
 
 
-SECTION_ES = {"kids": "Niños", "politics": "Leyes y líderes", "nature": "Naturaleza", "sports": "Deportes",
-              "science": "Ciencia", "kindness": "Bondad", "culture": "Cultura", "progress": "Progreso",
-              "space": "Espacio", "health": "Salud", "animals": "Animales", "planet": "Planeta", "schools": "Escuelas"}
+LANG_ROUTE = "any(" + ",".join(LANGS) + "):lang"
 
 
-@site_bp.route("/es")
-def es_home():
-    """Peanutlife en español: the global ten, translated once a day by the pipeline."""
+@site_bp.route(f"/<{LANG_ROUTE}>")
+def lang_home(lang):
+    """A language edition (/es, /hi): the global ten, translated once a day by the pipeline."""
     ed, picks, _, _ = _edition_payload("global")
-    picks = [a for a in picks if (a.enrichment or {}).get("es")]
-    resp = make_response(render_template("site/es_home.html", ed=ed, picks=picks, page_lang="es",
-                                         section_es=SECTION_ES,
+    picks = [a for a in picks if (a.enrichment or {}).get(lang)]
+    resp = make_response(render_template("site/lang_home.html", ed=ed, picks=picks, page_lang=lang, lang=lang,
+                                         t=UI[lang], langs=LANGS,
                                          total_minutes=sum((a.read_minutes or 3) for a in picks)))
     resp.headers["Cache-Control"] = "private, no-store"
     return resp
 
 
-@site_bp.route("/es/story/<slug>")
-def es_story(slug):
+@site_bp.route(f"/<{LANG_ROUTE}>/story/<slug>")
+def lang_story(lang, slug):
     a = Article.query.filter_by(slug=slug).order_by(Article.published.desc()).first()
     if not a:
         abort(404)
-    es = (a.enrichment or {}).get("es")
-    if not es:
+    tr = (a.enrichment or {}).get(lang)
+    if not tr:
         return redirect(url_for("site.story", slug=slug))
-    return render_template("site/es_story.html", a=a, es=es, page_lang="es", section_es=SECTION_ES)
+    return render_template("site/lang_story.html", a=a, tr=tr, page_lang=lang, lang=lang, t=UI[lang], langs=LANGS)
 
 
 @site_bp.route("/dial")

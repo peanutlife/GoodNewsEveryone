@@ -1,0 +1,49 @@
+{% extends "site/base.html" %}
+{% block title %}{{ tr.headline }} | Peanutlife{% endblock %}
+{% block description %}{{ tr.one_line }}{% endblock %}
+{% block ogimage %}{{ site_url }}{{ url_for('site.share_card', slug=a.slug) }}{% endblock %}
+{% block ogtype %}article{% endblock %}
+{% block alternates %}<link rel="alternate" hreflang="en" href="{{ site_url }}{{ url_for('site.story', slug=a.slug) }}">
+{% for l in langs if (a.enrichment or {}).get(l) %}<link rel="alternate" hreflang="{{ l }}" href="{{ site_url }}{{ url_for('site.lang_story', lang=l, slug=a.slug) }}">
+{% endfor %}{% endblock %}
+{% block head %}{% if lang == 'hi' %}<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">{% endif %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","inLanguage":{{ lang|tojson }},"headline":{{ tr.headline|tojson }},"datePublished":{{ (a.published.isoformat() if a.published else '')|tojson }},"image":{{ (site_url ~ url_for('site.share_card', slug=a.slug))|tojson }},"author":{"@type":"Organization","name":{{ a.source_name|tojson }}},"publisher":{"@type":"Organization","name":"Peanutlife"},"isBasedOn":{{ a.link|tojson }},"description":{{ tr.one_line|tojson }}}</script>
+{% endblock %}
+{% block body %}
+{% set url = site_url ~ url_for('site.lang_story', lang=lang, slug=a.slug) %}
+{% set msg = t.share_msg ~ tr.headline %}
+<main class="wrap main">
+  <article class="col story">
+    <nav class="crumb meta" aria-label="{{ t.today }}"><a href="{{ url_for('site.lang_home', lang=lang) }}">{{ t.today }}</a><span aria-hidden="true">›</span><span>{{ t.sections.get(a.section, t.fallback_section) }}</span></nav>
+    <h1>{{ tr.headline }}</h1>
+    <p class="meta" style="font-size:15px;display:flex;gap:14px;flex-wrap:wrap">
+      <strong style="color:var(--ink)">{{ a.source_name }}</strong>
+      {% if a.published %}<span>{{ a.published.strftime('%d/%m/%Y') }}</span>{% endif %}
+      <span>{{ t.min.format(n=a.read_minutes or 3) }}</span>
+      <a href="{{ url_for('site.story', slug=a.slug) }}" lang="en">Read in English</a>
+    </p>
+    <div class="share-row" role="group" aria-label="{{ t.share_lbl }}">
+      <span class="lbl">{{ t.share_lbl }}</span>
+      <button type="button" class="sh sh-native" data-share="{{ url }}" data-share-title="{{ tr.headline }}" hidden>{{ t.share }}</button>
+      <a class="sh sh-wa" href="https://wa.me/?text={{ (msg ~ ' ' ~ url ~ '?utm_source=whatsapp')|urlencode }}" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="sh sh-x" href="https://twitter.com/intent/tweet?text={{ msg|urlencode }}&url={{ (url ~ '?utm_source=x')|urlencode }}" target="_blank" rel="noopener">X</a>
+      <a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u={{ (url ~ '?utm_source=facebook')|urlencode }}" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    {% set hero = safe_image_url(a.image_url) %}
+    <div class="hero t-{{ a.section or 'progress' }}{% if not hero %} art{% endif %}"><img src="{{ hero or section_art_path(a.section, a.id) }}" alt=""></div>
+    <section class="panel">
+      {% if tr.one_line %}<p><strong>{{ tr.one_line }}</strong></p>{% endif %}
+      {% if tr.in_short %}<h2>{{ t.in_short }}</h2><ul>{% for b in tr.in_short %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+      {% if tr.why_long %}<h2 style="margin-top:6px">{{ t.why_h }}</h2><p>{{ tr.why_long }}</p>{% endif %}
+    </section>
+    <section style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <a href="{{ a.link }}" class="btn" target="_blank" rel="noopener">{{ t.read_at.format(src=a.source_name) }}</a>
+        <span class="meta">{{ t.opens }}</span>
+      </div>
+      <p class="meta" style="font-size:13px">{{ t.ai_story.format(src=a.source_name) }}</p>
+      <a href="{{ url_for('site.lang_home', lang=lang) }}" class="act">{{ t.back }}</a>
+    </section>
+  </article>
+</main>
+{% endblock %}
