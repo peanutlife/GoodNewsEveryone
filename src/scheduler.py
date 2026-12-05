@@ -74,6 +74,11 @@ def _run_once(app, force: bool = False) -> str:
             missing = _missing_editions(today)
             if not missing and not force:
                 _backfill_pictures(app)
+                try:  # catch up the Spanish page (a no-op once today's ten are translated)
+                    from src.translate import translate_edition
+                    translate_edition("global", dry_run=not has_api_key())
+                except Exception as e:  # noqa: BLE001
+                    logger.warning("Spanish catch-up failed: %r", e)
                 return f"all editions published for {today}"
             if (not force and datetime.utcnow().hour < RUN_AFTER_HOUR
                     and not _missing_editions(today - timedelta(days=1))):
