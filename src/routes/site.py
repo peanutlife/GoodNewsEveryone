@@ -389,6 +389,33 @@ def share_card(slug):
     return resp
 
 
+@site_bp.route("/news-sitemap.xml")
+def news_sitemap():
+    """Google News sitemap: good-news stories from the last two days (Google's limit)."""
+    from xml.sax.saxutils import escape
+    from flask import current_app
+    site = current_app.config.get("SITE_URL", "")
+    since = datetime.utcnow() - timedelta(days=2)
+    rows = (Article.query.filter(Article.is_good_news.is_(True), Article.slug.isnot(None),
+                                 Article.published >= since)
+            .order_by(Article.published.desc()).limit(1000).all())
+    parts = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+             'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">']
+    for a in rows:
+        title = (a.enrichment or {}).get("headline") or a.title or ""
+        parts.append(
+            f"<url><loc>{escape(site + '/story/' + a.slug)}</loc><news:news>"
+            f"<news:publication><news:name>Peanutlife</news:name><news:language>en</news:language></news:publication>"
+            f"<news:publication_date>{a.published.strftime('%Y-%m-%dT%H:%M:%SZ')}</news:publication_date>"
+            f"<news:title>{escape(title)}</news:title></news:news></url>")
+    parts.append("</urlset>")
+    resp = make_response("\n".join(parts))
+    resp.headers["Content-Type"] = "application/xml; charset=utf-8"
+    resp.headers["Cache-Control"] = "public, max-age=900"
+    return resp
+
+
 @site_bp.route("/story/<slug>")
 def story(slug):
     a = Article.query.filter_by(slug=slug).order_by(Article.published.desc()).first()

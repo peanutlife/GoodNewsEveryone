@@ -969,3 +969,21 @@ def test_morning_email_redesign(client, app, monkeypatch):
     assert subj.startswith("The world got a little better: ") and "!" not in subj and len(subj) <= 110
     text = digest.build_text(ed, picks, "https://x/unsub")
     assert "#ritual" in text and "https://x/unsub" in text
+
+
+def test_news_sitemap_and_home_structured_data(client, app):
+    """Google News sitemap lists fresh stories; the front page carries WebSite + ItemList JSON-LD."""
+    import json as _json
+    import re as _re
+    from src.editions import build_edition
+    for i in range(12):
+        db.session.add(_article(i, section=list(SECTIONS)[i % len(SECTIONS)], source=f"Src{i}"))
+    db.session.commit()
+    build_edition("us")
+    x = client.get("/news-sitemap.xml")
+    assert x.status_code == 200 and "news:publication_date" in x.data.decode()
+    assert "/news-sitemap.xml" in client.get("/robots.txt").data.decode()
+    page = client.get("/?edition=us").data.decode()
+    blocks = [_json.loads(b) for b in _re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, _re.S)]
+    types = {n["@type"] for b in blocks for n in b.get("@graph", [])}
+    assert {"WebSite", "Organization", "ItemList"} <= types
