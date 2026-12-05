@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<!-- Peanutlife section art, "Schools": a little schoolhouse with its bell, morning. Original flat drawing. -->
+<rect width="480" height="270" fill="#FDEBD3"/>
+<circle cx="400" cy="70" r="30" fill="#F7C46A"/>
+<path d="M0 200 C 160 190 320 196 480 188 V270 H0Z" fill="#9CCB8E"/>
+<path d="M150 110 L240 56 L330 110Z" fill="#C8553D"/><rect x="160" y="108" width="160" height="96" fill="#E8577E"/>
+<rect x="222" y="30" width="36" height="34" fill="#F7F2EA"/><path d="M216 32 L240 12 L264 32Z" fill="#C8553D"/><path d="M232 52 a8 8 0 0 1 16 0 v4 h-16z" fill="#F2C14E"/>
+<g fill="#FFF6DF"><rect x="176" y="128" width="30" height="28" rx="3"/><rect x="274" y="128" width="30" height="28" rx="3"/></g>
+<path d="M191 128 v28 M176 142 h30 M289 128 v28 M274 142 h30" stroke="#E8577E" stroke-width="3"/>
+<rect x="222" y="148" width="36" height="56" rx="3" fill="#7A3F0C"/><circle cx="250" cy="178" r="3" fill="#F2C14E"/>
+<rect x="228" y="116" width="24" height="20" rx="10" fill="#FFF6DF"/><circle cx="240" cy="126" r="7" fill="#F2C14E"/>
+<path d="M240 270 C 236 240 246 220 240 204" stroke="#E8D2B0" stroke-width="30" fill="none"/>
+<g fill="#5FA05A"><circle cx="90" cy="164" r="32"/><circle cx="116" cy="150" r="22"/></g><path d="M96 180 v26" stroke="#7A5A3A" stroke-width="8"/>
+<g fill="#4FB3A9"><circle cx="372" cy="178" r="9"/><rect x="364" y="188" width="16" height="22" rx="6"/></g><g fill="#F2A65A"><circle cx="400" cy="182" r="8"/><rect x="393" y="191" width="14" height="19" rx="5"/></g>
+<rect x="380" y="190" width="10" height="12" rx="2" fill="#6C7BD9"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<!-- Peanutlife section art, "Planet wins": wind turbines turning over green hills. Original flat drawing. -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE0F0"/><stop offset="1" stop-color="#EAF5EC"/></linearGradient></defs>
+<rect width="480" height="270" fill="url(#g)"/>
+<circle cx="90" cy="70" r="28" fill="#F7D36A"/>
+<g fill="#FFFFFF"><ellipse cx="330" cy="54" rx="44" ry="13"/><ellipse cx="200" cy="80" rx="30" ry="9"/></g>
+<path d="M0 190 C 90 160 170 170 250 186 C 330 200 410 168 480 176 V270 H0Z" fill="#7FBF72"/>
+<path d="M0 226 C 120 206 260 214 480 204 V270 H0Z" fill="#5FA05A"/>
+<g stroke="#F7F7F5" stroke-linecap="round"><path d="M180 180 V96" stroke-width="7"/><path d="M300 190 V110" stroke-width="6"/><path d="M390 176 V124" stroke-width="5"/></g>
+<g fill="#F7F7F5"><path d="M180 96 l-4 -58 8 0z"/><path d="M180 96 l52 26 -4 7z"/><path d="M180 96 l-50 30 -4 -7z"/>
+<path d="M300 110 l26 -44 6 4z"/><path d="M300 110 l24 44 -7 3z"/><path d="M300 110 l-50 1 0 -7z"/>
+<path d="M390 124 l-30 -26 5 -5z"/><path d="M390 124 l38 -12 2 6z"/><path d="M390 124 l-6 38 -6 -2z"/></g>
+<g fill="#9AA6AC"><circle cx="180" cy="96" r="5"/><circle cx="300" cy="110" r="4.5"/><circle cx="390" cy="124" r="4"/></g>
+<g fill="#F7C6D4"><circle cx="80" cy="232" r="4"/><circle cx="100" cy="240" r="4"/><circle cx="420" cy="230" r="4"/></g><g fill="#F7D36A"><circle cx="90" cy="226" r="3.5"/><circle cx="440" cy="238" r="3.5"/></g>
+</svg>

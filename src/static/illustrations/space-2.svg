@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<!-- Peanutlife section art, "Space" variant 2: a telescope on a hill pointed at a ringed planet. Original flat drawing. -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2650"/><stop offset="1" stop-color="#4C4F86"/></linearGradient></defs>
+<rect width="480" height="270" fill="url(#g)"/>
+<g fill="#FFF6DF"><circle cx="50" cy="60" r="1.8"/><circle cx="140" cy="36" r="2.2"/><circle cx="210" cy="90" r="1.5"/><circle cx="300" cy="140" r="1.6"/><circle cx="430" cy="160" r="2"/><circle cx="460" cy="70" r="1.5"/><circle cx="90" cy="150" r="1.5"/><circle cx="250" cy="40" r="1.8"/></g>
+<path d="M190 120 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#F2C14E"/>
+<circle cx="350" cy="96" r="38" fill="#F2A65A"/><path d="M316 88 c 20 6 48 6 70 -4" stroke="#E0884A" stroke-width="7" fill="none"/><path d="M322 112 c 18 4 40 4 58 -4" stroke="#E0884A" stroke-width="5" fill="none"/>
+<ellipse cx="350" cy="98" rx="70" ry="14" fill="none" stroke="#F7E3B0" stroke-width="6" transform="rotate(-12 350 98)"/>
+<path d="M0 236 C 90 196 180 190 260 212 C 330 230 400 222 480 210 V270 H0Z" fill="#2F6B52"/>
+<path d="M0 252 C 100 238 200 240 300 250 C 380 258 430 250 480 244 V270 H0Z" fill="#245A44"/>
+<g stroke="#3B3B4F" stroke-width="5" stroke-linecap="round"><path d="M160 200 l-22 34 M160 200 l22 34 M160 200 v36"/></g>
+<g transform="rotate(-32 160 190)"><rect x="120" y="180" width="110" height="22" rx="6" fill="#E8577E"/><rect x="224" y="176" width="16" height="30" rx="4" fill="#F7F2EA"/><rect x="108" y="184" width="16" height="14" rx="3" fill="#F7F2EA"/></g>
+<circle cx="160" cy="196" r="7" fill="#F2C14E"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<!-- Peanutlife section art, "Health" variant 3: a friendly clinic among trees. Original flat drawing. -->
+<rect width="480" height="270" fill="#DDEFF5"/>
+<g fill="#FFFFFF" opacity=".9"><ellipse cx="90" cy="60" rx="40" ry="14"/><ellipse cx="380" cy="50" rx="50" ry="16"/></g>
+<path d="M0 210 C 160 200 320 206 480 200 V270 H0Z" fill="#9CCB8E"/>
+<rect x="150" y="96" width="180" height="114" rx="6" fill="#F7F2EA"/><rect x="150" y="90" width="180" height="16" rx="4" fill="#6FB0A6"/>
+<rect x="222" y="40" width="36" height="60" rx="4" fill="#F7F2EA"/>
+<path d="M233 50 h14 v12 h12 v14 h-12 v12 h-14 v-12 h-12 v-14 h12z" fill="#E8577E"/>
+<g fill="#9CC9E0"><rect x="168" y="120" width="30" height="26" rx="3"/><rect x="282" y="120" width="30" height="26" rx="3"/><rect x="168" y="160" width="30" height="26" rx="3"/><rect x="282" y="160" width="30" height="26" rx="3"/></g>
+<path d="M220 210 v-44 a20 20 0 0 1 40 0 v44z" fill="#4FB3A9"/><circle cx="252" cy="190" r="3" fill="#F2C14E"/>
+<g fill="#5FA05A"><circle cx="96" cy="172" r="30"/><circle cx="120" cy="160" r="22"/><circle cx="380" cy="168" r="28"/><circle cx="404" cy="182" r="20"/></g>
+<path d="M104 190 v24 M388 190 v22" stroke="#7A5A3A" stroke-width="7"/>
+<path d="M240 270 v-60" stroke="#E8D2B0" stroke-width="36"/>
+<g fill="#F7C6D4"><circle cx="180" cy="214" r="5"/><circle cx="300" cy="216" r="5"/><circle cx="196" cy="220" r="4"/></g>
+</svg>

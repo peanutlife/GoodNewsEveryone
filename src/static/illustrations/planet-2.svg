@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<!-- Peanutlife section art, "Planet wins" variant 2: solar panels in a meadow of flowers. Original flat drawing. -->
+<rect width="480" height="270" fill="#FCEFD2"/>
+<circle cx="380" cy="72" r="34" fill="#F7C46A"/><g stroke="#F7C46A" stroke-width="5" stroke-linecap="round"><path d="M380 22 v-10 M380 132 v-10 M330 72 h-10 M440 72 h-10 M344 36 l-7 -7 M423 115 l-7 -7 M344 108 l-7 7 M423 29 l-7 7"/></g>
+<path d="M0 160 C 120 148 260 156 480 146 V270 H0Z" fill="#A9D18E"/>
+<g><path d="M70 196 l40 -50 h120 l-40 50z" fill="#3E5C9A"/><path d="M82 181 h120 M96 164 h120 M110 146 l-40 50 M150 146 l-40 50 M190 146 l-40 50" stroke="#8FA8D8" stroke-width="2.5"/><path d="M150 196 v22" stroke="#7A8590" stroke-width="6"/></g>
+<g><path d="M250 206 l40 -50 h120 l-40 50z" fill="#3E5C9A"/><path d="M262 191 h120 M276 174 h120 M290 156 l-40 50 M330 156 l-40 50 M370 156 l-40 50" stroke="#8FA8D8" stroke-width="2.5"/><path d="M330 206 v22" stroke="#7A8590" stroke-width="6"/></g>
+<path d="M0 230 C 160 222 320 228 480 220 V270 H0Z" fill="#8CC27A"/>
+<g stroke="#5FA05A" stroke-width="3"><path d="M40 250 v-20 M120 254 v-18 M220 252 v-20 M300 256 v-18 M420 250 v-22"/></g>
+<g fill="#E8577E"><circle cx="40" cy="228" r="6"/><circle cx="220" cy="230" r="6"/><circle cx="420" cy="226" r="6"/></g><g fill="#F2C14E"><circle cx="120" cy="234" r="6"/><circle cx="300" cy="236" r="6"/></g>
+<path d="M196 110 c 5 -5 10 -5 14 0 M212 110 c 5 -5 10 -5 14 0" stroke="#3B4A5E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</svg>

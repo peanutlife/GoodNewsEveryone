@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<!-- Peanutlife section art, "Health" variant 2: a lab bench, microscope and a breakthrough. Original flat drawing. -->
+<rect width="480" height="270" fill="#E4F0EE"/>
+<rect x="60" y="40" width="130" height="90" rx="6" fill="#F7FBFA" stroke="#BFD8D4" stroke-width="4"/><path d="M125 40 v90 M60 85 h130" stroke="#BFD8D4" stroke-width="4"/>
+<path d="M0 196 H480 V270 H0Z" fill="#7FB8AE"/><rect x="0" y="188" width="480" height="12" fill="#5E9C92"/>
+<g fill="#3B4A5E"><rect x="236" y="178" width="80" height="12" rx="4"/><rect x="262" y="166" width="12" height="14"/><path d="M270 170 C 300 160 300 120 278 96" stroke="#3B4A5E" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+<rect x="246" y="70" width="22" height="50" rx="5" fill="#6C7BD9" transform="rotate(-22 257 95)"/><rect x="236" y="62" width="26" height="12" rx="3" fill="#3B4A5E" transform="rotate(-22 249 68)"/>
+<rect x="248" y="140" width="40" height="6" rx="2" fill="#F7F2EA"/>
+<path d="M352 120 h28 v30 l20 34 a8 8 0 0 1 -7 12 h-54 a8 8 0 0 1 -7 -12 l20 -34z" fill="#F7FBFA" stroke="#BFD8D4" stroke-width="3"/><path d="M341 172 h50 l8 14 a6 6 0 0 1 -5 9 h-56 a6 6 0 0 1 -5 -9z" fill="#E8577E"/>
+<g fill="#F7C6D4"><circle cx="360" cy="110" r="4"/><circle cx="372" cy="96" r="5"/><circle cx="362" cy="80" r="3.5"/></g>
+<rect x="120" y="150" width="14" height="40" rx="7" fill="#F7F2EA" stroke="#BFD8D4" stroke-width="2"/><rect x="120" y="170" width="14" height="20" rx="7" fill="#4FB3A9"/>
+<rect x="146" y="150" width="14" height="40" rx="7" fill="#F7F2EA" stroke="#BFD8D4" stroke-width="2"/><rect x="146" y="166" width="14" height="24" rx="7" fill="#F2C14E"/>
+<path d="M420 60 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#F2C14E"/>
+</svg>

@@ -25,12 +25,13 @@ FALLBACK_IMAGE_PATH = "/static/icons/icon-512x512.png"
 #: no picture we may serve. They are illustrations of a theme, never a depiction
 #: of the event, so they stay out of og:image and JSON-LD.
 SECTION_ART = frozenset(
-    {"kids", "politics", "nature", "sports", "science", "kindness", "culture", "progress"}
+    {"kids", "politics", "nature", "sports", "science", "kindness", "culture", "progress",
+     "space", "health", "animals", "planet", "schools"}
 )
 DEFAULT_ART_SECTION = "progress"
 
-#: Newer sections borrow the closest drawings until they get their own.
-SECTION_ART_ALIAS = {"space": "science", "health": "science", "animals": "nature", "planet": "nature", "schools": "kids"}
+#: A new section can borrow the closest drawings until it gets its own: {"new": "nature"}.
+SECTION_ART_ALIAS: dict[str, str] = {}
 
 #: How many different scenes each section has: `<section>.svg`, `<section>-2.svg`
 #: and `<section>-3.svg`. One drawing per section meant a section page showed the
