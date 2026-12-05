@@ -889,3 +889,17 @@ def test_edition_countries():
     assert edition_for_country("CA") == "us" and edition_for_country("MX") == "us"
     assert edition_for_country("JP") == "asia" and edition_for_country("MN") == "asia"
     assert edition_for_country("SG") != "asia" and edition_for_country("TH") != "asia"
+
+
+def test_peanut_dresses_for_the_lead_story(client, app):
+    """The mascot wears the lead story's section, like a daily doodle; other pages rotate by day."""
+    db.session.add(_article(1, section="kindness", source="Src1", score=9.5))
+    for i in range(2, 12):
+        db.session.add(_article(i, section="nature", source=f"Src{i}", score=7.0))
+    db.session.commit()
+    build_edition("global", datetime.utcnow().date(), dry_run=True)
+    build_edition("us", datetime.utcnow().date(), dry_run=True)
+    home = client.get("/?edition=us").data.decode()
+    assert 'class="peanut pz-kindness"' in home and "Today&#39;s Peanut is celebrating: Story 1" in home
+    other = client.get("/promise").data.decode()
+    assert 'class="peanut pz-' in other

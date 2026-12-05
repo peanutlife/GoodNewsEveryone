@@ -1,5 +1,8 @@
 {% extends "site/base.html" %}
 {% import "site/_macros.html" as m with context %}
+{# Today's Peanut dresses for the lead story, like a Google Doodle. #}
+{% set peanut_theme = picks[0].section if picks else none %}
+{% set peanut_why = ("Today's Peanut is celebrating: " ~ ((picks[0].enrichment or {}).get('headline') or picks[0].title)) if picks else none %}
 {% block title %}Peanutlife, today's ten good things ({{ edition_name }} edition){% endblock %}
 {% block ticker %}{% endblock %}
 {% block ogimage %}{% if picks %}{{ site_url }}{{ url_for('site.share_card', slug=picks[0].slug) }}{% else %}{{ site_url }}/static/icons/icon-512x512.png{% endif %}{% endblock %}
