@@ -754,3 +754,10 @@ html.r-lock { overflow: hidden; }
 .nosign .ns-ok { margin: 8px auto 14px; display: inline-flex; }
 .nosign .ns-real { display: block; font-size: 13.5px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .nosign[open], .ns-face { animation: none; } }
+
+/* ---------- Peanut, the daily mascot ---------- */
+.brand .peanut { flex: none; margin: -8px -6px -8px -8px; overflow: visible; }
+.brand .pz-body { transform-box: fill-box; transform-origin: 50% 90%; }
+.brand:hover .peanut { animation: pz-wiggle .7s ease-in-out; }
+@keyframes pz-wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 60% { transform: rotate(7deg); } }
+@media (prefers-reduced-motion: reduce) { .brand:hover .peanut { animation: none; } }
