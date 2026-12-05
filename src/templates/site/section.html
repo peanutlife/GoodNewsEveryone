@@ -5,7 +5,7 @@
 {% block body %}
 <nav class="secbar" aria-label="Sections">
   <div class="wrap">
-    <a href="{{ url_for('site.home') }}" class="pill p-home"><i>🗞️</i>Today's ten</a>
+    <a href="{{ url_for('site.home') }}" class="pill p-home"><i>🗞️</i>Today's good news</a>
     {% for key, n in SECTIONS.items() %}{{ m.secpill(key, on=(key == slug)) }}{% endfor %}
     <a href="{{ url_for('site.dial') }}" class="pill p-dial dial-link"><i>⏱️</i>The dial</a>
   </div>

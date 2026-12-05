@@ -786,3 +786,13 @@ html.r-lock { overflow: hidden; }
 .hero-how { display: inline-block; margin: 4px 0 6px; font-family: var(--display); font-weight: 600; font-size: clamp(19px, 2vw, 23px); color: var(--accent, #B2641A); text-decoration: none; }
 .hero-how:hover { text-decoration: underline; text-underline-offset: 4px; }
 #today { scroll-margin-top: 80px; }
+
+/* ---------- Newer sections ---------- */
+:root { --health-bg: #D7F0EC; --health-fg: #1F6F64; --space-bg: #DDE3FA; --space-fg: #3B4BA8; --animals-bg: #FBE6D4; --animals-fg: #8A4B14;
+        --planet-bg: #DCEFD9; --planet-fg: #2F6B2A; --schools-bg: #FFF0C2; --schools-fg: #7A5A00; }
+.p-health { background: var(--health-bg); color: var(--health-fg); } .c-health { color: var(--health-fg); } .t-health, .story .hero.t-health { background: var(--health-bg); } .tk-items a.c-health b { background: var(--health-bg); color: var(--health-fg); }
+.p-space { background: var(--space-bg); color: var(--space-fg); } .c-space { color: var(--space-fg); } .t-space, .story .hero.t-space { background: var(--space-bg); } .tk-items a.c-space b { background: var(--space-bg); color: var(--space-fg); }
+.p-animals { background: var(--animals-bg); color: var(--animals-fg); } .c-animals { color: var(--animals-fg); } .t-animals, .story .hero.t-animals { background: var(--animals-bg); } .tk-items a.c-animals b { background: var(--animals-bg); color: var(--animals-fg); }
+.p-planet { background: var(--planet-bg); color: var(--planet-fg); } .c-planet { color: var(--planet-fg); } .t-planet, .story .hero.t-planet { background: var(--planet-bg); } .tk-items a.c-planet b { background: var(--planet-bg); color: var(--planet-fg); }
+.p-schools { background: var(--schools-bg); color: var(--schools-fg); } .c-schools { color: var(--schools-fg); } .t-schools, .story .hero.t-schools { background: var(--schools-bg); } .tk-items a.c-schools b { background: var(--schools-bg); color: var(--schools-fg); }
+.secbar .pill.p-home, .secbar .pill.p-home:hover, .secbar .pill.p-dial, .secbar .pill.p-dial:hover { color: #fff; }

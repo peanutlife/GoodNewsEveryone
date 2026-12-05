@@ -678,8 +678,10 @@ ART_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 def test_every_section_has_its_drawings_small_and_well_formed():
     import xml.etree.ElementTree as ET
-    from src.images import SECTION_ART, art_variants
-    assert SECTION_ART == set(SECTIONS)  # one set per section, no orphans either way
+    from src.images import SECTION_ART, SECTION_ART_ALIAS, art_variants
+    # every section has its own drawings or borrows an existing set; no orphans either way
+    assert SECTION_ART | set(SECTION_ART_ALIAS) == set(SECTIONS)
+    assert set(SECTION_ART_ALIAS.values()) <= SECTION_ART
     seen = set()
     for key in SECTIONS:
         for url in art_variants(key):
@@ -756,7 +758,7 @@ def test_drawings_are_served_over_http(client):
 
 def test_pages_show_the_section_drawing_instead_of_an_empty_panel(client, app):
     with app.app_context():
-        db.session.add_all([_article(i, section=s) for i, s in enumerate(SECTIONS)])
+        db.session.add_all([_article(i, section=s, score=9.0 if s == "nature" else 8.0) for i, s in enumerate(SECTIONS)])
         db.session.commit()
         build_edition("global", date.today(), dry_run=True)
     for path in ("/", "/section/nature", "/story/story-2", "/dial?t=7"):  # t=7 is the card view
