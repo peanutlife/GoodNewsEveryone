@@ -92,11 +92,9 @@
     };
   });
   document.getElementById('r-share').onclick = function () {
-    var url = location.origin + '/?utm_source=share&utm_medium=ritual#ritual';
-    var text = "I just started my day with 10 good things that happened in the world. Try the 2-minute morning ritual:";
-    if (navigator.share) { navigator.share({ title: 'Peanutlife: good news, every morning', text: text, url: url }).catch(function () {}); }
-    else if (navigator.clipboard) { navigator.clipboard.writeText(text + ' ' + url).then(function () { if (window.toast) toast('Link copied. Paste it anywhere.'); }); }
-    if (window.gtag) gtag('event', 'share', { method: 'ritual' });
+    // The shared box opens on top of the ritual (both are modal dialogs), so the reader sees it.
+    window.peanutShare(location.origin + '/?utm_medium=ritual#ritual', 'Peanutlife: a 2-minute morning ritual',
+      "I just started my day with today's good news from around the world. Try the 2-minute morning ritual:");
   };
 
   if (location.hash === '#ritual') open();

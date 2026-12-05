@@ -10,7 +10,8 @@
 {% set letter_on = ed and ed.letter %}
 <section class="wrap top2{% if not letter_on %} solo{% endif %}">
   <div class="top-main">
-    <h1>{% if picks %}{% if is_yesterday %}Yesterday{% else %}Today{% endif %}, {{ picks|length }} thing{{ '' if picks|length == 1 else 's' }} got better.{% else %}Today's good things are on their way.{% endif %}</h1>
+    <h1>{% if picks %}The world got a little better {% if is_yesterday %}yesterday{% else %}today{% endif %}.{% else %}Today's good things are on their way.{% endif %}</h1>
+    {% if picks %}<a class="hero-how" href="#today">Here's how, in {{ picks|length }} good thing{{ '' if picks|length == 1 else 's' }} →</a>{% endif %}
     <p class="meta">
       {% if ed %}{{ ed.day.strftime('%A %-d %B %Y') }} · {{ edition_name }} edition · {{ total_minutes }} minutes to read them all{% else %}The first edition is being built.{% endif %}
     </p>
@@ -39,7 +40,7 @@
 </section>
 
 {% if picks %}
-<div class="wrap toolbar">
+<div class="wrap toolbar" id="today">
   <nav class="bright-pills" aria-label="Sections">
     <span class="lbl">Sections</span>
     {% for key, name in SECTIONS.items() %}{% if section_counts.get(key) %}{{ m.secpill(key) }}{% endif %}{% endfor %}
@@ -192,7 +193,7 @@
 {% endblock %}
 {% block scripts %}
 <script src="{{ url_for('static', filename='letgo.js') }}?v=3" defer></script>
-<script src="{{ url_for('static', filename='ritual.js') }}?v=1" defer></script>
+<script src="{{ url_for('static', filename='ritual.js') }}?v=2" defer></script>
 <script>
 (function(){
   var h=document.getElementById('heart-hint');

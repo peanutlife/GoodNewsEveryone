@@ -917,3 +917,16 @@ def test_morning_email_link_has_a_form_to_land_on(client, app):
         assert html.count('id="subscribe"') == 1, path
     html = client.get("/?edition=us").get_data(as_text=True)
     assert html.count('class="card-acts"') >= 5 and 'data-like="id' in html  # save + share on every card
+
+
+def test_share_box_and_hero(client, app):
+    for i in range(12):
+        db.session.add(_article(i, section=list(SECTIONS)[i % len(SECTIONS)], source=f"Src{i % 5}"))
+    db.session.commit()
+    build_edition("us", datetime.utcnow().date(), dry_run=True)
+    html = client.get("/?edition=us").get_data(as_text=True)
+    assert 'id="sharebox"' in html and "pointer: coarse" in html  # native sheet on phones only
+    assert "The world got a little better today." in html and 'href="#today"' in html and 'id="today"' in html
+    import pathlib
+    js = (pathlib.Path(__file__).resolve().parents[1] / "src/static/ritual.js").read_text()
+    assert "peanutShare(" in js and "navigator.share" not in js
