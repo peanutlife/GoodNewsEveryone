@@ -72,8 +72,13 @@ ENRICH_SCHEMA = {
         "action": {"type": "string"},
         "kid_version": {"type": "string"},
         "keywords": {"type": "array", "items": {"type": "string"}},
+        "inspiring": {"type": "integer", "description": (
+            "0-10: would a stranger finish this feeling lifted and want to pass it on? "
+            "9-10 genuinely moving or wonderful (a cure, a rescue, a species back, a kindness that spread); "
+            "6-8 clearly heartening; 3-5 good but dry (a budget line, a report, a corporate deal); "
+            "0-2 technically positive but nobody would care.")},
     },
-    "required": ["is_good_news", "confidence", "reject_reason", "score", "section", "story_region",
+    "required": ["is_good_news", "confidence", "reject_reason", "score", "section", "story_region", "inspiring",
                  "kid_safe", "tone", "read_minutes", "headline", "one_line", "in_short", "why_card",
                  "why_long", "before", "now", "action", "kid_version", "keywords"],
     "additionalProperties": False,
@@ -343,6 +348,7 @@ def dry_enrichment(a: dict) -> dict:
     return {
         "is_good_news": not bad, "confidence": 0.6, "reject_reason": "dry-run keyword" if bad else "",
         "score": round(score, 1), "section": section, "story_region": a.get("source_region", "global"),
+        "inspiring": 0 if bad else 3 + h % 8,
         "kid_safe": section in ("kids", "nature", "sports") and not bad, "tone": TONES[h % 3],
         "read_minutes": 2 + h % 5, "headline": title[:100], "one_line": title[:120],
         "in_short": [s.strip()[:140] for s in re.split(r"(?<=[.!?])\s+", html.unescape(re.sub(r"<[^>]+>", "", a.get("summary", ""))))[:3] if s.strip()],

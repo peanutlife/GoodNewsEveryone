@@ -15,6 +15,13 @@ logger = logging.getLogger(__name__)
 TEN = 10
 MAX_PER_SOURCE = 2
 MAX_PER_SECTION = 3
+INSPIRING_MIN = 5   # the ten and the email only carry stories a stranger would be glad to read
+
+
+def inspiring(a: Article) -> float | None:
+    """The model's 0-10 'would you pass it on' score; None for stories enriched before it existed."""
+    v = (a.enrichment or {}).get("inspiring")
+    return float(v) if isinstance(v, (int, float)) else None
 MIN_SCORE = 6.0
 FRESH_HOURS = 48
 SECTION_DAYS = 7
@@ -56,8 +63,19 @@ def _regional_boost(a: Article, edition: str) -> float:
     return boost
 
 
+def _lift(a: Article) -> float:
+    """Inspiring stories rise, dry ones sink. Older rows without the score are neutral."""
+    v = inspiring(a)
+    return 0.0 if v is None else (v - 6) * 0.4
+
+
 def pick_ten(cands: list[Article], edition: str) -> list[Article]:
-    ranked = sorted(cands, key=lambda a: (a.score or 0) + _regional_boost(a, edition), reverse=True)
+    # Drop the dry-but-positive (a budget line, a corporate deal) when there are enough
+    # inspiring stories to fill the ten without them.
+    keen = [a for a in cands if inspiring(a) is None or inspiring(a) >= INSPIRING_MIN]
+    if len(keen) >= TEN:
+        cands = keen
+    ranked = sorted(cands, key=lambda a: (a.score or 0) + _regional_boost(a, edition) + _lift(a), reverse=True)
     by_source, by_section, picks = Counter(), Counter(), []
     for a in ranked:
         if by_source[a.source_name] >= MAX_PER_SOURCE or by_section[a.section] >= MAX_PER_SECTION:
