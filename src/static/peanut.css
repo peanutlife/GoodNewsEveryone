@@ -588,3 +588,22 @@ img { max-width: 100%; height: auto; }
 .closing h2 { font-family: var(--display); font-weight: 600; }
 .page-stats { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; padding: 22px 0 8px; margin: 0; font-size: 13px; color: var(--muted); }
 .walk .wcard h2 { font-family: var(--display); font-weight: 600; letter-spacing: 0; }
+
+/* ---------- Let it go: write a worry, send it off; nothing is stored ---------- */
+.letgo { background: #EEF3FA; border-color: #D5E0EF; border-radius: 22px; gap: 10px; }
+.letgo .kick { color: var(--politics-fg); }
+.letgo h3 { font-family: var(--display); font-size: 21px; font-weight: 600; }
+.letgo-stage { position: relative; }
+.letgo textarea { width: 100%; border: 1px solid var(--line-2); border-radius: var(--r-sm); padding: 12px; font: inherit; font-size: 16px; background: #fff; resize: vertical; }
+.letgo-float { position: absolute; inset: 0; padding: 13px; font-size: 16px; line-height: 1.5; color: var(--ink-2); white-space: pre-wrap; overflow: hidden; pointer-events: none; opacity: 0; }
+.letgo-float.go { animation: letgo-drift 2.2s ease-in forwards; }
+.letgo-float.go-calm { animation: letgo-fade .6s ease-out forwards; }
+@keyframes letgo-drift { 0% { opacity: 1; transform: none; filter: none; } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-90px) scale(.92); filter: blur(6px); letter-spacing: .25em; } }
+@keyframes letgo-fade { from { opacity: 1; } to { opacity: 0; } }
+.letgo-acts { display: flex; }
+.letgo .btn { border-radius: 999px; background: var(--politics-fg); font-family: var(--display); font-weight: 600; }
+.letgo .btn:hover { background: #253C63; }
+.letgo .btn:disabled { opacity: .6; cursor: default; }
+.letgo-done { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--politics-fg); margin: 0; }
+.letgo-help { font-size: 12.5px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
