@@ -1,0 +1,66 @@
+{# The morning ritual: 1) let a worry go, 2) today's good things one by one, 3) how do you feel, then share.
+   Full-screen, opened from the hero button or /#ritual. Nothing typed in step 1 is stored or sent. #}
+{% import "site/_macros.html" as m with context %}
+<dialog class="ritual" id="ritual" aria-label="Your morning ritual">
+  <button type="button" class="r-x" data-r-close aria-label="Close the ritual">✕</button>
+  <div class="r-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+  <section class="r-step r-letgo on" data-step="1" aria-labelledby="r1h">
+    <div class="r-sun" aria-hidden="true"></div>
+    <div class="r-inner">
+      <p class="r-kick">Step 1 of 3 · Clear your head</p>
+      <h2 id="r1h">Something weighing on you?</h2>
+      <p class="r-sub">Write it down and send it into the universe. It isn't saved or sent anywhere, not even to us.</p>
+      <div class="r-stage">
+        <label for="r-txt" class="sr">What's on your mind</label>
+        <textarea id="r-txt" rows="3" maxlength="2000" placeholder="I'm worried that…" autocomplete="off" spellcheck="false"></textarea>
+        <div class="r-float" id="r-float" aria-hidden="true"></div>
+        <p class="r-reply" id="r-reply" role="status" aria-live="polite" hidden></p>
+      </div>
+      <div class="r-acts">
+        <button type="button" class="r-btn gold" id="r-send">Send it into the universe ✨</button>
+        <button type="button" class="r-btn gold" id="r-on1" hidden>Now, the good news →</button>
+        <button type="button" class="r-link" id="r-skip1">Nothing today, skip →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="r-step r-stories" data-step="2" aria-labelledby="r2h">
+    <div class="r-inner">
+      <p class="r-kick" id="r2h">Step 2 of 3 · Today's good things</p>
+      <div class="r-track" id="r-track">
+        {% for a in picks %}{% set e = a.enrichment or {} %}
+        <article class="r-card{% if loop.first %} on{% endif %}" data-i="{{ loop.index }}">
+          <div class="r-pic t-{{ a.section or 'progress' }}">{% set img = safe_image_url(a.image_url) %}<img src="{{ img or section_art_path(a.section, a.id) }}" alt="" loading="lazy"></div>
+          <div class="r-pad">
+            {{ m.kicker(a) }}
+            <h3>{{ e.get('headline') or a.title }}</h3>
+            {% if e.get('why_card') %}<p class="r-why"><b>Why it's good news:</b> {{ e.get('why_card') }}</p>{% endif %}
+            <a class="r-read" href="{{ url_for('site.story', slug=a.slug) }}" target="_blank" rel="noopener">Read the full story ↗</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="r-nav">
+        <button type="button" class="r-btn ghost" id="r-back">← Back</button>
+        <div class="r-prog"><span id="r-pos">Story 1 of {{ picks|length }}</span><i><b id="r-bar"></b></i></div>
+        <button type="button" class="r-btn dark" id="r-next">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="r-step r-feel" data-step="3" aria-labelledby="r3h">
+    <div class="r-inner">
+      <p class="r-kick">Step 3 of 3 · Check in</p>
+      <h2 id="r3h">How do you feel?</h2>
+      <div class="r-feels" role="group" aria-label="How do you feel">
+        {% for key, f in FEELINGS.items() %}<button type="button" data-rfeel="{{ key }}"><i>{{ f.icon }}</i><span>{{ f.label }}</span></button>{% endfor %}
+      </div>
+      <div class="r-done" id="r-done" hidden>
+        <p class="r-bye" id="r-bye">You're all set for today. Go enjoy the sun.</p>
+        <button type="button" class="r-btn gold" id="r-share">Share today's good news 💛</button>
+        <button type="button" class="r-link" data-r-close>Back to the page</button>
+      </div>
+    </div>
+  </section>
+</dialog>

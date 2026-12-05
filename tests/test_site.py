@@ -824,3 +824,22 @@ def test_let_it_go_box_keeps_nothing(client, app):
     for leak in ("fetch(", "XMLHttpRequest", "sendBeacon", "localStorage", "sessionStorage", "cookie", "gtag", "dataLayer"):
         assert leak not in js, leak
     assert js.count('"') > 100  # a big pool of send-off messages
+
+
+def test_morning_ritual_renders_and_keeps_step_one_private(client, app):
+    """The ritual shows today's stories; what a reader writes in step 1 is never sent."""
+    sections = list(SECTIONS)
+    for i in range(12):
+        db.session.add(_article(i, section=sections[i % len(sections)], source=f"Src{i % 5}"))
+    db.session.commit()
+    for ed in ("global", "us", "asia"):
+        build_edition(ed, datetime.utcnow().date(), dry_run=True)
+    html = client.get("/").data.decode()
+    assert 'id="ritual"' in html and 'data-ritual-open' in html
+    assert html.count('class="r-card') >= 5
+    import pathlib
+    js = (pathlib.Path(__file__).resolve().parents[1] / "src/static/ritual.js").read_text()
+    assert js.count("fetch(") == 1 and "fetch('/api/feel'" in js  # only the anonymous feeling
+    step1 = js[js.index("step 1"):js.index("step 2")]
+    for leak in ("fetch(", "sendBeacon", "localStorage", "gtag"):
+        assert leak not in step1, leak
