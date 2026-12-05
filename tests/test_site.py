@@ -861,3 +861,31 @@ def test_share_cards_and_meta(client, app):
     assert client.get("/share/no-such-story.png").status_code == 404
     page = client.get(f"/story/{a.slug}").data.decode()
     assert f"/share/{a.slug}.png" in page and 'twitter:card' in page and 'class="share-row"' in page
+
+
+def test_editions_follow_where_the_story_happened(app):
+    """US = US + Canada/North America; East Asia = East Asia only; Global = the rest of the world."""
+    from src.editions import _candidates
+    sections = list(SECTIONS)
+    n = 0
+    for region in ("us", "canada", "east_asia", "sea", "eu", "africa", "russia", "oceania"):
+        for k in range(12):
+            a = _article(n, region=region, section=sections[k % len(sections)], source=f"{region}{k % 6}")
+            a.source_region = "us"  # one US publisher covering the whole world
+            db.session.add(a)
+            n += 1
+    db.session.commit()
+    since = datetime.utcnow() - timedelta(days=2)
+    places = lambda ed: {a.story_region for a in _candidates(ed, since)}
+    assert places("us") == {"us", "canada"}
+    assert places("asia") == {"east_asia"}  # Singapore and Southeast Asia are not East Asia
+    assert places("global") == {"sea", "eu", "africa", "russia", "oceania"}
+    for ed, home in (("us", {"us", "canada"}), ("asia", {"east_asia"})):
+        assert all(p.story_region in home for p in pick_ten(_candidates(ed, since), ed))
+
+
+def test_edition_countries():
+    from src.edition import edition_for_country
+    assert edition_for_country("CA") == "us" and edition_for_country("MX") == "us"
+    assert edition_for_country("JP") == "asia" and edition_for_country("MN") == "asia"
+    assert edition_for_country("SG") != "asia" and edition_for_country("TH") != "asia"

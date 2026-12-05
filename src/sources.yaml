@@ -3,22 +3,48 @@ editions:
     name: Global
     regions:
     - global
-    - us
     - uk
     - eu
-    - east_asia
-    - south_asia
+    - russia
     - africa
+    - mideast
+    - south_asia
+    - sea
+    - oceania
     - latam
     timezone: UTC
+    home:
+    - uk
+    - eu
+    - russia
+    - africa
+    - mideast
+    - south_asia
+    - sea
+    - oceania
+    - latam
   us:
     name: US
     regions:
     - us
+    - canada
     - global
     timezone: America/New_York
     countries:
     - US
+    - CA
+    - MX
+    - PR
+    - GU
+    - VI
+    - AS
+    - MP
+    - BM
+    - GL
+    - PM
+    home:
+    - us
+    - canada
   asia:
     name: East Asia
     regions:
@@ -30,14 +56,12 @@ editions:
     - KR
     - TW
     - HK
-    - SG
     - CN
     - MO
-    - VN
-    - TH
-    - PH
-    - MY
-    - ID
+    - MN
+    - KP
+    home:
+    - east_asia
 sources:
 - name: The Japan Times
   url: https://www.japantimes.co.jp/feed/
@@ -73,11 +97,11 @@ sources:
   quality: high
 - name: The Straits Times
   url: https://www.straitstimes.com/news/singapore/rss.xml
-  region: east_asia
+  region: sea
   quality: high
 - name: CNA
   url: https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml
-  region: east_asia
+  region: sea
   quality: high
 - name: Nikkei Asia
   url: https://asia.nikkei.com/rss/feed/nar
@@ -89,15 +113,15 @@ sources:
   quality: high
 - name: VnExpress
   url: https://e.vnexpress.net/rss/news.rss
-  region: east_asia
+  region: sea
   quality: high
 - name: Bangkok Post
   url: https://www.bangkokpost.com/rss/data/topstories.xml
-  region: east_asia
+  region: sea
   quality: high
 - name: Philstar
   url: https://www.philstar.com/rss/headlines
-  region: east_asia
+  region: sea
   quality: high
 - name: Hong Kong Free Press
   url: https://www.hongkongfp.com/feed/
@@ -119,7 +143,7 @@ sources:
   url: https://www.cbsnews.com/latest/rss/main
   region: us
   quality: high
-- name: "YES! Magazine"
+- name: YES! Magazine
   url: https://www.yesmagazine.org/feed
   region: us
   quality: high
@@ -423,7 +447,7 @@ sources:
   url: https://www.canarymedia.com/feed
   region: us
   quality: standard
-- name: "charity: water"
+- name: 'charity: water'
   url: https://www.charitywater.org/feed/
   region: global
   quality: standard
@@ -691,11 +715,443 @@ sources:
   url: https://www.wired.com/feed/rss
   region: us
   quality: low
-- name: "YES! Magazine"
+- name: YES! Magazine
   url: https://www.yesmagazine.org/rss.xml
   region: us
   quality: standard
 - name: Zen Habits
   url: https://zenhabits.net/feed/
   region: us
+  quality: standard
+- name: Global News
+  url: 'https://globalnews.ca/feed/ '
+  region: canada
+  quality: high
+- name: The Tyee
+  url: 'https://thetyee.ca/rss2.xml '
+  region: canada
+  quality: standard
+- name: Canada's National Observer
+  url: 'https://www.nationalobserver.com/front/rss '
+  region: canada
+  quality: standard
+- name: The Narwhal
+  url: 'https://thenarwhal.ca/feed/ '
+  region: canada
+  quality: high
+- name: Mexico News Daily
+  url: 'https://mexiconewsdaily.com/feed/ '
+  region: canada
+  quality: standard
+- name: Toronto Star
+  url: 'https://www.thestar.com/search/?f=rss&t=article&c=news*&l=50&s=start_time&sd=desc '
+  region: canada
+  quality: high
+- name: Narcity
+  url: 'https://www.narcity.com/feeds/feed.rss '
+  region: canada
+  quality: low
+- name: Mental Floss
+  url: 'https://www.mentalfloss.com/rss.xml '
+  region: us
+  quality: standard
+- name: NASA
+  url: 'https://www.nasa.gov/news-release/feed/ '
+  region: us
+  quality: high
+- name: Inside Climate News
+  url: 'https://insideclimatenews.org/feed/ '
+  region: us
+  quality: high
+- name: Electrek
+  url: 'https://electrek.co/feed/ '
+  region: us
+  quality: standard
+- name: Scientific American
+  url: 'https://www.scientificamerican.com/platform/syndication/rss/ '
+  region: us
+  quality: high
+- name: MIT News
+  url: 'https://news.mit.edu/rss/feed '
+  region: us
+  quality: high
+- name: Harvard Gazette
+  url: 'https://news.harvard.edu/gazette/feed/ '
+  region: us
+  quality: high
+- name: Audubon
+  url: 'https://www.audubon.org/rss.xml '
+  region: us
+  quality: standard
+- name: NPR Health
+  url: 'https://feeds.npr.org/1128/rss.xml '
+  region: us
+  quality: high
+- name: NPR Science
+  url: 'https://feeds.npr.org/1007/rss.xml '
+  region: us
+  quality: high
+- name: NPR Education
+  url: 'https://feeds.npr.org/1013/rss.xml '
+  region: us
+  quality: high
+- name: NPR Animals
+  url: 'https://feeds.npr.org/1004/rss.xml '
+  region: us
+  quality: high
+- name: Texas Tribune
+  url: 'https://www.texastribune.org/feeds/main/ '
+  region: us
+  quality: high
+- name: CalMatters
+  url: 'https://calmatters.org/feed/ '
+  region: us
+  quality: high
+- name: The 19th
+  url: 'https://19thnews.org/feed/ '
+  region: us
+  quality: standard
+- name: Chalkbeat
+  url: 'https://www.chalkbeat.org/arc/outboundfeeds/rss/ '
+  region: us
+  quality: standard
+- name: KFF Health News
+  url: 'https://kffhealthnews.org/feed/ '
+  region: us
+  quality: high
+- name: Outside
+  url: 'https://www.outsideonline.com/feed/ '
+  region: us
+  quality: standard
+- name: Popular Science
+  url: 'https://www.popsci.com/feed/ '
+  region: us
+  quality: standard
+- name: Live Science
+  url: 'https://www.livescience.com/feeds/all '
+  region: us
+  quality: standard
+- name: Gizmodo Science
+  url: 'https://gizmodo.com/science/rss '
+  region: us
+  quality: low
+- name: The Conversation US
+  url: 'https://theconversation.com/us/articles.atom '
+  region: us
+  quality: high
+- name: The Kid Should See This
+  url: 'https://thekidshouldseethis.com/feed '
+  region: us
+  quality: standard
+- name: Nautilus
+  url: 'https://nautil.us/feed/ '
+  region: us
+  quality: standard
+- name: Heated
+  url: 'https://heated.world/feed '
+  region: us
+  quality: standard
+- name: Sunny Skyz
+  url: 'https://www.sunnyskyz.com/rss_tebow.php '
+  region: us
+  quality: standard
+- name: Mongabay
+  url: 'https://news.mongabay.com/feed/ '
+  region: global
+  quality: high
+- name: Fix the News
+  url: 'https://fixthenews.com/feed '
+  region: global
+  quality: standard
+- name: Happy Eco News
+  url: 'https://happyeconews.com/feed/ '
+  region: global
+  quality: standard
+- name: UN News
+  url: 'https://news.un.org/feed/subscribe/en/news/all/rss.xml '
+  region: global
+  quality: high
+- name: Carbon Brief
+  url: 'https://www.carbonbrief.org/feed/ '
+  region: global
+  quality: high
+- name: Dialogue Earth
+  url: 'https://dialogue.earth/feed/ '
+  region: global
+  quality: standard
+- name: Yale Environment 360
+  url: 'https://e360.yale.edu/feed.xml '
+  region: global
+  quality: high
+- name: Earth.com
+  url: 'https://www.earth.com/feed/ '
+  region: global
+  quality: low
+- name: Africanews
+  url: 'https://www.africanews.com/feed/rss '
+  region: africa
+  quality: high
+- name: AllAfrica
+  url: 'https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf '
+  region: africa
+  quality: low
+- name: Daily Maverick
+  url: 'https://www.dailymaverick.co.za/dmrss/ '
+  region: africa
+  quality: high
+- name: TechCabal
+  url: 'https://techcabal.com/feed/ '
+  region: africa
+  quality: standard
+- name: Premium Times
+  url: 'https://www.premiumtimesng.com/feed '
+  region: africa
+  quality: standard
+- name: The New Times Rwanda
+  url: 'https://www.newtimes.co.rw/rssFeed/14 '
+  region: africa
+  quality: standard
+- name: The Citizen Tanzania
+  url: 'https://www.thecitizen.co.tz/tanzania/rss.xml '
+  region: africa
+  quality: standard
+- name: Egypt Independent
+  url: 'https://egyptindependent.com/feed/ '
+  region: africa
+  quality: standard
+- name: France 24
+  url: 'https://www.france24.com/en/rss '
+  region: eu
+  quality: high
+- name: RFI
+  url: 'https://www.rfi.fr/en/rss '
+  region: eu
+  quality: high
+- name: The Local France
+  url: 'https://www.thelocal.fr/feeds/rss.php '
+  region: eu
+  quality: standard
+- name: The Local Germany
+  url: 'https://www.thelocal.de/feeds/rss.php '
+  region: eu
+  quality: standard
+- name: The Local Sweden
+  url: 'https://www.thelocal.se/feeds/rss.php '
+  region: eu
+  quality: standard
+- name: The Local Spain
+  url: 'https://www.thelocal.es/feeds/rss.php '
+  region: eu
+  quality: standard
+- name: The Local Italy
+  url: 'https://www.thelocal.it/feeds/rss.php '
+  region: eu
+  quality: standard
+- name: DutchNews
+  url: 'https://www.dutchnews.nl/feed/ '
+  region: eu
+  quality: standard
+- name: Iceland Review
+  url: 'https://www.icelandreview.com/feed/ '
+  region: eu
+  quality: standard
+- name: Yle News
+  url: 'https://feeds.yle.fi/uutiset/v1/recent.rss?publisherIds=YLE_NEWS '
+  region: eu
+  quality: high
+- name: ANSA English
+  url: 'https://www.ansa.it/english/english_rss.xml '
+  region: eu
+  quality: standard
+- name: Clean Energy Wire
+  url: 'https://www.cleanenergywire.org/rss.xml '
+  region: eu
+  quality: standard
+- name: RTÉ News
+  url: 'https://www.rte.ie/feeds/rss/?index=/news/ '
+  region: eu
+  quality: high
+- name: TheJournal.ie
+  url: 'https://www.thejournal.ie/feed/ '
+  region: eu
+  quality: standard
+- name: Notes from Poland
+  url: 'https://notesfrompoland.com/feed/ '
+  region: eu
+  quality: standard
+- name: The Portugal News
+  url: 'https://www.theportugalnews.com/rss '
+  region: eu
+  quality: standard
+- name: Greek Reporter
+  url: 'https://greekreporter.com/feed/ '
+  region: eu
+  quality: low
+- name: Balkan Insight
+  url: 'https://balkaninsight.com/feed/ '
+  region: eu
+  quality: standard
+- name: iNews
+  url: 'https://inews.co.uk/feed '
+  region: uk
+  quality: standard
+- name: The Scotsman
+  url: 'https://www.scotsman.com/rss '
+  region: uk
+  quality: standard
+- name: The Moscow Times
+  url: 'https://www.themoscowtimes.com/rss/news '
+  region: russia
+  quality: high
+- name: Meduza
+  url: 'https://meduza.io/rss/en/all '
+  region: russia
+  quality: high
+- name: Novaya Gazeta Europe
+  url: 'https://novayagazeta.eu/feed/rss/en '
+  region: russia
+  quality: standard
+- name: Mothership
+  url: 'https://mothership.sg/feed/ '
+  region: sea
+  quality: standard
+- name: Rappler
+  url: 'https://www.rappler.com/feed/ '
+  region: sea
+  quality: standard
+- name: Malay Mail
+  url: 'https://www.malaymail.com/feed/rss/ '
+  region: sea
+  quality: low
+- name: Inquirer
+  url: 'https://www.inquirer.net/fullfeed '
+  region: sea
+  quality: standard
+- name: Rice Media
+  url: 'https://www.ricemedia.co/feed/ '
+  region: sea
+  quality: standard
+- name: ABC News Australia
+  url: 'https://www.abc.net.au/news/feed/51120/rss.xml '
+  region: oceania
+  quality: high
+- name: ABC Science
+  url: 'https://www.abc.net.au/news/feed/2942460/rss.xml '
+  region: oceania
+  quality: high
+- name: RNZ
+  url: 'https://www.rnz.co.nz/rss/national.xml '
+  region: oceania
+  quality: high
+- name: ScienceAlert
+  url: 'https://www.sciencealert.com/feed '
+  region: oceania
+  quality: standard
+- name: The Conversation AU
+  url: 'https://theconversation.com/au/articles.atom '
+  region: oceania
+  quality: high
+- name: Stuff NZ
+  url: 'https://www.stuff.co.nz/rss '
+  region: oceania
+  quality: standard
+- name: RNZ Pacific
+  url: 'https://www.rnz.co.nz/rss/pacific.xml '
+  region: oceania
+  quality: standard
+- name: The National
+  url: 'https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml '
+  region: mideast
+  quality: high
+- name: Times of Israel
+  url: 'https://www.timesofisrael.com/feed/ '
+  region: mideast
+  quality: high
+- name: Gulf News
+  url: 'https://gulfnews.com/feed '
+  region: mideast
+  quality: low
+- name: Green Prophet
+  url: 'https://www.greenprophet.com/feed/ '
+  region: mideast
+  quality: standard
+- name: MercoPress
+  url: 'https://en.mercopress.com/rss/ '
+  region: latam
+  quality: high
+- name: Buenos Aires Times
+  url: 'https://www.batimes.com.ar/feed '
+  region: latam
+  quality: standard
+- name: Tico Times
+  url: 'https://ticotimes.net/feed '
+  region: latam
+  quality: standard
+- name: Rio Times
+  url: 'https://www.riotimesonline.com/feed/ '
+  region: latam
+  quality: low
+- name: Colombia Reports
+  url: 'https://colombiareports.com/feed/ '
+  region: latam
+  quality: standard
+- name: Peru Reports
+  url: 'https://perureports.com/feed/ '
+  region: latam
+  quality: standard
+- name: Brazil Reports
+  url: 'https://brazilreports.com/feed/ '
+  region: latam
+  quality: low
+- name: The Hindu
+  url: 'https://www.thehindu.com/news/national/feeder/default.rss '
+  region: south_asia
+  quality: high
+- name: Dawn
+  url: 'https://www.dawn.com/feeds/home '
+  region: south_asia
+  quality: high
+- name: YourStory
+  url: 'https://yourstory.com/feed '
+  region: south_asia
+  quality: standard
+- name: Mongabay India
+  url: 'https://india.mongabay.com/feed/ '
+  region: south_asia
+  quality: high
+- name: Scroll.in
+  url: 'https://feeds.feedburner.com/ScrollinArticles.rss '
+  region: south_asia
+  quality: standard
+- name: EconomyNext
+  url: 'https://economynext.com/feed/ '
+  region: south_asia
+  quality: standard
+- name: Hindustan Times
+  url: 'https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml '
+  region: south_asia
+  quality: standard
+- name: SoraNews24
+  url: 'https://soranews24.com/feed/ '
+  region: east_asia
+  quality: standard
+- name: Japan Today
+  url: 'https://japantoday.com/feed '
+  region: east_asia
+  quality: standard
+- name: RTHK
+  url: 'https://rthk.hk/rthk/news/rss/e_expressnews_elocal.xml '
+  region: east_asia
+  quality: standard
+- name: Japan Forward
+  url: 'https://japan-forward.com/feed/ '
+  region: east_asia
+  quality: standard
+- name: Unseen Japan
+  url: 'https://unseen-japan.com/feed/ '
+  region: east_asia
+  quality: standard
+- name: Tokyo Weekender
+  url: 'https://www.tokyoweekender.com/feed/ '
+  region: east_asia
   quality: standard

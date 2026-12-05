@@ -5,7 +5,7 @@ import logging
 from collections import Counter
 from datetime import date, datetime, timedelta
 
-from src.edition import EDITIONS, edition_name, edition_regions
+from src.edition import EDITIONS, edition_home, edition_name, edition_regions
 from src.enrich import write_edition_copy
 from src.models.article import SECTIONS, Article, Edition
 from src.models.user import db
@@ -25,21 +25,29 @@ def _candidates(edition: str, since: datetime, min_score: float = MIN_SCORE) -> 
     regions = edition_regions(edition)
     q = (Article.query.filter(Article.is_good_news.is_(True), Article.score >= min_score,
                               Article.published >= since))
-    if edition != "global":
-        q = q.filter(db.or_(Article.source_region.in_(regions), Article.story_region.in_(regions)))
-    return q.order_by(Article.score.desc(), Article.published.desc()).limit(400).all()
+    # An edition is about where stories happened. The publisher's region only counts when
+    # the model gave no story_region (older rows), so a US paper's Korea story goes to East Asia.
+    by_place = db.or_(Article.story_region.in_(regions),
+                      db.and_(Article.story_region.is_(None), Article.source_region.in_(regions)))
+    order = (Article.score.desc(), Article.published.desc())
+    found = q.filter(by_place).order_by(*order).limit(400).all()
+    if len(found) >= TEN:
+        return found
+    # a thin day: fall back to the looser match, then (Global only) to everything
+    loose = q.filter(db.or_(Article.source_region.in_(regions), Article.story_region.in_(regions)))
+    found = (loose if edition != "global" or len(loose.limit(TEN).all()) >= TEN else q).order_by(*order).limit(400).all()
+    return found
 
 
 def _regional_boost(a: Article, edition: str) -> float:
     """Local stories rank a little higher in a regional edition."""
-    if edition == "global":
-        return 0.0
-    regions = edition_regions(edition)
-    home = regions[0]
+    home = edition_home(edition)
     boost = 0.0
-    if a.story_region == home:
+    if a.story_region in home:
         boost += 1.0
-    if a.source_region == home:
+    elif a.story_region and a.story_region != "global":
+        boost -= 1.5  # another edition's story (e.g. a US story in Global): only if nothing better
+    if a.source_region in home:
         boost += 0.5
     if a.source_quality == "high":
         boost += 0.3

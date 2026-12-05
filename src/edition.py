@@ -75,3 +75,9 @@ def edition_name(edition: str) -> str:
 
 def edition_regions(edition: str) -> list[str]:
     return config()["editions"].get(edition, {}).get("regions", ["global"])
+
+
+def edition_home(edition: str) -> list[str]:
+    """The regions an edition is really about; their stories rank first."""
+    ed = config()["editions"].get(edition, {})
+    return ed.get("home") or ed.get("regions", ["global"])[:1]
