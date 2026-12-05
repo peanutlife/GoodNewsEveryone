@@ -987,3 +987,15 @@ def test_news_sitemap_and_home_structured_data(client, app):
     blocks = [_json.loads(b) for b in _re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, _re.S)]
     types = {n["@type"] for b in blocks for n in b.get("@graph", [])}
     assert {"WebSite", "Organization", "ItemList"} <= types
+
+
+def test_text_is_gzipped_and_static_files_cache(client):
+    import gzip as _gz
+    r = client.get("/static/peanut.css?v=18", headers={"Accept-Encoding": "gzip"})
+    assert r.headers.get("Content-Encoding") == "gzip" and b"--display" in _gz.decompress(r.data)
+    assert "immutable" in r.headers["Cache-Control"]
+    assert "max-age=604800" in client.get("/static/illustrations/space.svg").headers["Cache-Control"]
+    plain = client.get("/static/peanut.css?v=18")
+    assert "Content-Encoding" not in plain.headers and b"--display" in plain.data
+    home = client.get("/", headers={"Accept-Encoding": "gzip, br"})
+    assert home.headers.get("Content-Encoding") == "gzip" and "Accept-Encoding" in home.headers["Vary"]

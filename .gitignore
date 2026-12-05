@@ -33,3 +33,5 @@ __pycache__/
 *.db
 eaton.html
 eaton_files/
+feeds_broken.txt
+feeds_working.txt

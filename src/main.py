@@ -707,6 +707,32 @@ def initialize_app(app):
             resp.headers["X-Robots-Tag"] = "noindex, follow"
         return resp
 
+    COMPRESSIBLE = ("text/", "application/json", "application/xml", "application/javascript", "image/svg+xml")
+
+    @app.after_request
+    def speed_headers(resp):
+        """Speed: long cache lifetimes for static files, gzip for text.
+
+        Versioned assets (peanut.css?v=18) never change under their URL, so they are
+        cached for a year; other static files (the drawings, scripts) for a week."""
+        if request.endpoint == "static" and resp.status_code == 200:
+            resp.headers["Cache-Control"] = ("public, max-age=31536000, immutable" if request.args.get("v")
+                                             else "public, max-age=604800")
+        if (request.endpoint == "static" and resp.direct_passthrough
+                and (resp.mimetype or "").startswith(COMPRESSIBLE) and (resp.content_length or 0) < 512 * 1024):
+            resp.direct_passthrough = False  # small text file: read it so it can be gzipped
+        if (resp.status_code == 200 and not resp.direct_passthrough
+                and "gzip" in request.headers.get("Accept-Encoding", "")
+                and "Content-Encoding" not in resp.headers
+                and (resp.mimetype or "").startswith(COMPRESSIBLE)):
+            import gzip
+            data = resp.get_data()
+            if len(data) > 1024:
+                resp.set_data(gzip.compress(data, 6))
+                resp.headers["Content-Encoding"] = "gzip"
+                resp.headers["Vary"] = ", ".join(v for v in (resp.headers.get("Vary"), "Accept-Encoding") if v)
+        return resp
+
     @app.route("/legacy")
     def index():
         """Legacy mixed feed (the new front page lives in src/routes/site.py) with flat mixed feed of positive news articles."""
