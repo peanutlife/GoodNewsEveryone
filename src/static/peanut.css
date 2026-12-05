@@ -770,3 +770,19 @@ html.r-lock { overflow: hidden; }
 #subscribe.pulse { animation: sub-pulse 1.4s ease-out 1; }
 @keyframes sub-pulse { 0% { box-shadow: 0 0 0 0 rgba(242,193,78,.9); } 100% { box-shadow: 0 0 0 22px rgba(242,193,78,0); } }
 @media (prefers-reduced-motion: reduce) { #subscribe.pulse { animation: none; } }
+
+/* ---------- Share box (computers) ---------- */
+.sharebox { width: min(420px, calc(100vw - 32px)); border: 0; border-radius: 24px; padding: 26px 24px 22px; background: var(--card); color: var(--ink); box-shadow: 0 30px 80px rgba(31,42,36,.28); position: fixed; }
+.sharebox::backdrop { background: rgba(31,42,36,.45); }
+.sharebox h2 { font-family: var(--display); font-size: 22px; font-weight: 700; margin: 0 0 6px; }
+.sharebox .sb-title { font-size: 14.5px; color: var(--muted); margin: 0 0 16px; line-height: 1.4; }
+.sb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sb-grid a, .sb-grid button { display: flex; align-items: center; justify-content: center; height: 46px; border-radius: 14px; border: 1px solid var(--line-2); background: #fff; font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer; text-decoration: none; }
+.sb-grid a:hover, .sb-grid button:hover { border-color: var(--ink); }
+.sb-grid .sb-wa { background: #DCF8C6; border-color: #B7E59C; }
+.sb-grid .sb-copy { grid-column: 1 / -1; background: var(--ink); color: #fff; border-color: var(--ink); }
+.sb-x-close { position: absolute; top: 12px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: transparent; font-size: 24px; color: var(--muted); cursor: pointer; }
+
+.hero-how { display: inline-block; margin: 4px 0 6px; font-family: var(--display); font-weight: 600; font-size: clamp(19px, 2vw, 23px); color: var(--accent, #B2641A); text-decoration: none; }
+.hero-how:hover { text-decoration: underline; text-underline-offset: 4px; }
+#today { scroll-margin-top: 80px; }

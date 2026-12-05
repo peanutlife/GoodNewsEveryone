@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='peanut.css') }}?v=15">
+<link rel="stylesheet" href="{{ url_for('static', filename='peanut.css') }}?v=17">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V4SHHF8RVX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-V4SHHF8RVX');</script>
 {% if config.get('ADS_ENABLED', True) %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4295146235414490" crossorigin="anonymous"></script>{% endif %}
@@ -82,6 +82,18 @@
 {% block anchor %}{% endblock %}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="sharebox" id="sharebox" aria-labelledby="sb-h">
+  <button type="button" class="sb-x-close" data-sb-close aria-label="Close">×</button>
+  <h2 id="sb-h">Pass on some good news 💛</h2>
+  <p class="sb-title"></p>
+  <div class="sb-grid">
+    <a class="sb-wa" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="sb-x" target="_blank" rel="noopener">X</a>
+    <a class="sb-fb" target="_blank" rel="noopener">Facebook</a>
+    <a class="sb-mail">Email</a>
+    <button type="button" class="sb-copy" data-copy="">Copy link</button>
+  </div>
+</dialog>
 <script>
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2200);}
 document.addEventListener('click',function(ev){var b=ev.target.closest('[data-like]');if(!b)return;ev.preventDefault();ev.stopPropagation();
@@ -113,19 +125,37 @@ if(window.onLiked)onLiked(on,d);if(window.gtag)gtag('event',on?'like':'unlike',{
   if(location.hash==='#subscribe') window.addEventListener('load',function(){ setTimeout(toForm,150); });
 })();
 (function(){
-  // Native share sheet on phones; on desktop the share-row links do the work. utm_source tells us what spreads.
-  var canShare=!!navigator.share;
-  document.querySelectorAll('.sh-native').forEach(function(b){ b.hidden=!canShare; });
+  // Sharing. Phones get the native share sheet. Computers get our own box: the Windows
+  // share sheet often opens as an empty, stuck panel. Links are tagged with utm_source.
+  var box=document.getElementById('sharebox'), touch=window.matchMedia&&matchMedia('(pointer: coarse)').matches;
+  var native=!!navigator.share&&touch;
+  document.querySelectorAll('.sh-native').forEach(function(b){ b.hidden=!native; });
+  function tag(u,src){ return u+(u.indexOf('?')<0?'?':'&')+'utm_source='+src; }
+  function copy(t,btn){
+    var done=function(){ if(btn){ var o=btn.textContent; btn.textContent='Copied ✓'; setTimeout(function(){ btn.textContent=o; },1800); } toast('Link copied. Go spread some good news.'); };
+    if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(t).then(done,function(){ prompt('Copy this link:',t); }); }
+    else { prompt('Copy this link:',t); }
+  }
+  window.peanutShare=function(url,title,text){
+    text=text||('Good news: '+title);
+    if(window.gtag) gtag('event','share',{method:native?'native':'box'});
+    if(native){ navigator.share({title:title,text:text,url:tag(url,'share')}).catch(function(){}); return; }
+    var e=encodeURIComponent;
+    box.querySelector('.sb-title').textContent=title;
+    box.querySelector('.sb-wa').href='https://wa.me/?text='+e(text+' '+tag(url,'whatsapp'));
+    box.querySelector('.sb-x').href='https://twitter.com/intent/tweet?text='+e(text)+'&url='+e(tag(url,'x'));
+    box.querySelector('.sb-fb').href='https://www.facebook.com/sharer/sharer.php?u='+e(tag(url,'facebook'));
+    box.querySelector('.sb-mail').href='mailto:?subject='+e(title)+'&body='+e(text+'\n\n'+tag(url,'email'));
+    box.querySelector('.sb-copy').dataset.copy=tag(url,'copy');
+    box.showModal();
+  };
+  box.addEventListener('click',function(ev){ if(ev.target===box||ev.target.closest('[data-sb-close]')) box.close(); else if(ev.target.closest('a')) setTimeout(function(){ box.close(); },150); });
   document.addEventListener('click',function(ev){
     var b=ev.target.closest('[data-share],[data-copy]'); if(!b) return;
     ev.preventDefault(); ev.stopPropagation();
-    if(b.dataset.copy){ copy(b.dataset.copy); return; }
-    var url=b.dataset.share+'?utm_source=share', title=b.dataset.shareTitle||document.title;
-    if(canShare){ navigator.share({title:title, text:'Good news: '+title, url:url}).catch(function(){}); }
-    else { copy(url); }
-    if(window.gtag) gtag('event','share',{method:canShare?'native':'copy'});
+    if(b.dataset.copy){ copy(b.dataset.copy,b); return; }
+    peanutShare(b.dataset.share,b.dataset.shareTitle||document.title);
   });
-  function copy(t){ if(navigator.clipboard){ navigator.clipboard.writeText(t).then(function(){ toast('Link copied. Go spread some good news.'); }); } }
 })();
 </script>
 {% block scripts %}{% endblock %}
