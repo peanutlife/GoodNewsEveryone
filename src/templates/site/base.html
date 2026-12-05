@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='peanut.css') }}?v=14">
+<link rel="stylesheet" href="{{ url_for('static', filename='peanut.css') }}?v=15">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V4SHHF8RVX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-V4SHHF8RVX');</script>
 {% if config.get('ADS_ENABLED', True) %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4295146235414490" crossorigin="anonymous"></script>{% endif %}
@@ -48,7 +48,7 @@
         {% for key, name in editions %}<a href="{{ url_for('site.choose_edition', edition=key) }}" class="{% if key == edition %}on{% endif %}">{{ name }}</a>{% endfor %}
       </div>
       {% if current_user.is_authenticated %}<a href="{{ url_for('account.me') }}" class="btn2 me-link" style="height:40px">🥜 My page</a>{% else %}<a href="{{ url_for('account.signin') }}" class="btn2 me-link" style="height:40px" data-nosignin>Sign in</a>{% endif %}
-      <a href="{{ url_for('auth.subscribe') }}" class="btn" style="height:40px">Morning email</a>
+      <a href="{{ url_for('auth.subscribe') }}" class="btn" style="height:40px" data-to-subscribe>Morning email</a>
     </div>
   </div>
 </header>
@@ -101,6 +101,16 @@ if(window.onLiked)onLiked(on,d);if(window.gtag)gtag('event',on?'like':'unlike',{
     ns.querySelector('[data-ns-close]').onclick=function(){ ns.close(); };
     ns.addEventListener('click',function(ev){ if(ev.target===ns) ns.close(); });
   }
+})();
+(function(){
+  // "Morning email": jump to this page's signup form and put the cursor in it (or go to the homepage's).
+  function toForm(){ var f=document.getElementById('subscribe'); if(!f) return false;
+    f.scrollIntoView({behavior:'smooth',block:'center'}); var i=f.querySelector('input[type=email]');
+    if(i) setTimeout(function(){ i.focus(); },450);
+    f.classList.remove('pulse'); void f.offsetWidth; f.classList.add('pulse'); return true; }
+  document.querySelectorAll('[data-to-subscribe]').forEach(function(a){ a.addEventListener('click',function(ev){
+    if(toForm()){ ev.preventDefault(); } else { ev.preventDefault(); location.href='/#subscribe'; } }); });
+  if(location.hash==='#subscribe') window.addEventListener('load',function(){ setTimeout(toForm,150); });
 })();
 (function(){
   // Native share sheet on phones; on desktop the share-row links do the work. utm_source tells us what spreads.

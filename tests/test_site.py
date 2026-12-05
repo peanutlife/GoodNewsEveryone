@@ -903,3 +903,17 @@ def test_peanut_dresses_for_the_lead_story(client, app):
     assert 'class="peanut pz-kindness"' in home and "Today&#39;s Peanut is celebrating: Story 1" in home
     other = client.get("/promise").data.decode()
     assert 'class="peanut pz-' in other
+
+
+def test_morning_email_link_has_a_form_to_land_on(client, app):
+    """The header's Morning email goes to /#subscribe: every homepage mode must have exactly one #subscribe."""
+    for i in range(12):
+        db.session.add(_article(i, section=list(SECTIONS)[i % len(SECTIONS)], source=f"Src{i % 5}"))
+    db.session.commit()
+    build_edition("us", datetime.utcnow().date(), dry_run=True)
+    assert client.get("/subscribe").headers["Location"].endswith("/#subscribe")
+    for path in ("/?edition=us", "/?edition=us&one=1"):
+        html = client.get(path).get_data(as_text=True)
+        assert html.count('id="subscribe"') == 1, path
+    html = client.get("/?edition=us").get_data(as_text=True)
+    assert html.count('class="card-acts"') >= 5 and 'data-like="id' in html  # save + share on every card
