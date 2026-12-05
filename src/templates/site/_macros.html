@@ -32,8 +32,9 @@
 <span class="byline">Summarised with AI from {{ a.source_name }}'s own reporting, not reviewed by a person before publishing. <a href="{{ url_for('site.about') }}">How we make a day</a>.</span>
 {%- endmacro %}
 
-{% macro card(a, n=None, show_why=True) -%}
+{% macro card(a, n=None, show_why=True, share=False) -%}
 {% set e = a.enrichment or {} %}
+{% if share %}<div class="cw">{% endif %}
 <a href="{{ url_for('site.story', slug=a.slug) }}" class="card">
   {{ pic(a) }}
   <div class="pad">
@@ -43,6 +44,24 @@
     <span class="meta">{{ a.source_name }} · {{ a.read_minutes or 3 }} min</span>
   </div>
 </a>
+{% if share %}<button type="button" class="share-fab" data-share="{{ site_url }}{{ url_for('site.story', slug=a.slug) }}" data-share-title="{{ e.get('headline') or a.title }}" aria-label="Share this good news">↗ Share</button></div>{% endif %}
+{%- endmacro %}
+
+{# One row of share buttons. Links only (no third-party scripts, no tracking pixels). #}
+{% macro share_row(a) -%}
+{% set e = a.enrichment or {} %}
+{% set url = site_url ~ url_for('site.story', slug=a.slug) %}
+{% set title = e.get('headline') or a.title %}
+{% set msg = "Good news: " ~ title %}
+<div class="share-row" role="group" aria-label="Share this good news">
+  <span class="lbl">Share this good news</span>
+  <button type="button" class="sh sh-native" data-share="{{ url }}" data-share-title="{{ title }}" hidden>↗ Share</button>
+  <a class="sh sh-wa" href="https://wa.me/?text={{ (msg ~ ' ' ~ url ~ '?utm_source=whatsapp')|urlencode }}" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="sh sh-x" href="https://twitter.com/intent/tweet?text={{ msg|urlencode }}&url={{ (url ~ '?utm_source=x')|urlencode }}" target="_blank" rel="noopener">X</a>
+  <a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u={{ (url ~ '?utm_source=facebook')|urlencode }}" target="_blank" rel="noopener">Facebook</a>
+  <a class="sh sh-ig" href="{{ url_for('site.share_card', slug=a.slug, shape='sq', download=1) }}" download>Instagram card ⤓</a>
+  <button type="button" class="sh sh-copy" data-copy="{{ url }}?utm_source=copy">Copy link</button>
+</div>
 {%- endmacro %}
 
 {% macro row(a, n=None) -%}

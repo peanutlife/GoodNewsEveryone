@@ -629,8 +629,9 @@ def test_no_publisher_image_host_in_home_story_or_email(client, app):
     story = client.get("/story/story-30").get_data(as_text=True)
     assert 'class="hero t-nature art"' in story  # our own drawing stands in for the hero
     assert '<img src="/static/illustrations/nature.svg" alt="">' in story
-    assert '<meta property="og:image" content="https://www.peanutlife.com/static/icons/icon-512x512.png">' in story
-    assert '"image":"https://www.peanutlife.com/static/icons/icon-512x512.png"' in story  # JSON-LD
+    # og:image and JSON-LD use our own share card, drawn from our own art: never the publisher's picture
+    assert '<meta property="og:image" content="https://www.peanutlife.com/share/story-30.png">' in story
+    assert '"image":"https://www.peanutlife.com/share/story-30.png"' in story  # JSON-LD
     with app.app_context():
         from src.digest import build_html, build_text
         ed = Edition.query.filter_by(edition="us").first()
@@ -843,3 +844,20 @@ def test_morning_ritual_renders_and_keeps_step_one_private(client, app):
     step1 = js[js.index("step 1"):js.index("step 2")]
     for leak in ("fetch(", "sendBeacon", "localStorage", "gtag"):
         assert leak not in step1, leak
+
+
+def test_share_cards_and_meta(client, app):
+    """Each story has its own share card, used as og:image, plus share buttons."""
+    db.session.add(_article(1, section="nature", source="Src1"))
+    db.session.commit()
+    a = Article.query.first()
+    for shape, size in (("og", (1200, 630)), ("sq", (1080, 1080))):
+        r = client.get(f"/share/{a.slug}.png?shape={shape}")
+        assert r.status_code == 200 and r.headers["Content-Type"] == "image/png"
+        from PIL import Image
+        import io
+        assert Image.open(io.BytesIO(r.data)).size == size
+    assert "attachment" in client.get(f"/share/{a.slug}.png?shape=sq&download=1").headers.get("Content-Disposition", "")
+    assert client.get("/share/no-such-story.png").status_code == 404
+    page = client.get(f"/story/{a.slug}").data.decode()
+    assert f"/share/{a.slug}.png" in page and 'twitter:card' in page and 'class="share-row"' in page
