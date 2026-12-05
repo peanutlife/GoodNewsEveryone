@@ -563,20 +563,27 @@ img { max-width: 100%; height: auto; }
 .walk-wrap { padding-top: 28px; }
 .walk-wrap:has(> .walk[hidden]) { display: none; }
 
-/* ads: side margins when there's room, one in-page slot when there isn't */
-.ad-side-l, .ad-side-r { display: none; }
-.ad-narrow-wrap { padding-top: 28px; }
-.ad-narrow { height: 280px; max-width: 728px; width: 100%; margin: 0 auto; }
-@media (min-width: 1560px) {
-  .ad-side-l, .ad-side-r { display: block; position: fixed; top: 120px; width: 160px; z-index: 2; }
-  .ad-side-l { left: max(16px, calc(50% - 590px - 196px)); }
-  .ad-side-r { right: max(16px, calc(50% - 590px - 196px)); }
-  .ad-side { width: 160px; height: 600px; }
-  .ad-narrow-wrap { display: none; }
-}
+/* ads: always in the page flow, never floating over it */
+.ad-band-wrap { padding-top: 28px; }
+.ad-band { min-height: 100px; max-height: 280px; max-width: 970px; width: 100%; margin: 0 auto; }
+.ad-box { width: 100%; max-width: 336px; height: 280px; margin: 0 auto; border-radius: 22px; }
+
+/* the whole letter opens in a reading window instead of pushing the page down */
+.top-letter .more { margin-top: 2px; }
+.letter-dlg { width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 64px); border: 0; border-radius: 24px; padding: 34px 40px 30px; background: #FFF8EC; color: var(--ink); box-shadow: 0 24px 80px rgba(18,28,56,.35); }
+.letter-dlg::backdrop { background: rgba(31,42,36,.45); backdrop-filter: blur(3px); }
+.letter-dlg[open] { display: flex; flex-direction: column; gap: 12px; animation: dlg-in .25s ease-out; }
+@keyframes dlg-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+.letter-dlg h2 { font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1.15; }
+.letter-dlg .txt { font-size: 17.5px; line-height: 1.7; color: var(--ink-2); white-space: pre-line; }
+.letter-dlg .sig { font-family: var(--display); font-weight: 600; color: var(--accent); margin: 4px 0 6px; }
+.letter-dlg .x { position: absolute; top: 14px; right: 16px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-2); background: #fff; font-size: 16px; cursor: pointer; }
+.letter-dlg .btn { border-radius: 999px; background: var(--ink); font-family: var(--display); font-weight: 600; align-self: flex-start; }
+@media (max-width: 599px) { .letter-dlg { padding: 26px 22px 22px; } .letter-dlg h2 { font-size: 24px; } .letter-dlg .txt { font-size: 16.5px; } }
+@media (prefers-reduced-motion: reduce) { .letter-dlg[open] { animation: none; } }
 
 .lower { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 36px; align-items: start; }
-@media (min-width: 900px) { .lower { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; } }
+@media (min-width: 900px) { .lower { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; } }
 .lower-col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
 .lower .feelbox, .lower .ogt, .lower .quotebox, .lower .box { border-radius: 22px; }
 .lower .ogt h2 { font-family: var(--display); font-size: 22px; font-weight: 600; }

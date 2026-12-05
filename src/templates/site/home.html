@@ -1,6 +1,7 @@
 {% extends "site/base.html" %}
 {% import "site/_macros.html" as m with context %}
 {% block title %}Peanutlife, today's ten good things ({{ edition_name }} edition){% endblock %}
+{% block ticker %}{% endblock %}
 {% block body %}
 {% set letter_on = ed and ed.letter %}
 <section class="wrap top2{% if not letter_on %} solo{% endif %}">
@@ -20,9 +21,16 @@
   <aside class="letter top-letter" id="letter">
     <span class="kick"><i>✍️</i>Today's letter</span>
     <h2>{{ ed.letter_title or "Today's letter" }}</h2>
-    <p class="body" id="letter-body">{{ ed.letter }}</p>
-    <button type="button" class="more" id="letter-more" hidden>Read the whole letter</button>
+    <p class="body clamp" id="letter-body">{{ ed.letter }}</p>
+    <button type="button" class="more" id="letter-more">Read the whole letter →</button>
   </aside>
+  <dialog class="letter-dlg" id="letter-dlg" aria-labelledby="letter-dlg-h">
+    <form method="dialog"><button class="x" aria-label="Close">✕</button></form>
+    <span class="kick"><i>✍️</i>Today's letter · {{ ed.day.strftime('%A %-d %B') }}</span>
+    <h2 id="letter-dlg-h">{{ ed.letter_title or "Today's letter" }}</h2>
+    <div class="txt">{{ ed.letter }}</div>
+    <form method="dialog"><button class="btn">Back to the stories</button></form>
+  </dialog>
   {% endif %}
 </section>
 
@@ -107,7 +115,7 @@
 </section>
 {% endif %}
 
-<div class="wrap ad-narrow-wrap">{{ m.ad('ad-narrow') }}</div>
+<div class="wrap ad-band-wrap">{{ m.ad('ad-band') }}</div>
 
 {% if picks and not one_story %}
 <section class="wrap">
@@ -126,10 +134,22 @@
 </section>
 {% endif %}
 
-<section class="wrap lower">
-  {% if picks %}
+<section class="wrap lower" aria-label="For you">
   <div class="lower-col">
-    {{ m.feel_box() }}
+    {% if picks %}{{ m.feel_box() }}{% endif %}
+    {% if one_story or not picks %}{{ m.subscribe_box() }}{% endif %}
+    {{ m.ad('ad-box') }}
+    {% if not current_user.is_authenticated %}
+    <section class="box nudge" id="heart-nudge" {% if not liked %}hidden{% endif %}>
+      <span class="kick"><i>♥</i>Following <b id="nudge-n">{{ liked|length }}</b> <span id="nudge-w">{{ 'story' if liked|length == 1 else 'stories' }}</span> on this device</span>
+      <p class="meta">Sign in and they follow you to any device. You get a page with what happened next and stories like them, plus one email per new chapter.</p>
+      <a href="{{ url_for('account.signin') }}" class="btn">Sign in with a magic link</a>
+    </section>
+    {% endif %}
+
+  </div>
+  <div class="lower-col">
+    {% if quote and quote.quote %}<section class="box quotebox"><span class="kick"><i>🔖</i>A line to keep</span><p class="quote">“{{ quote.quote }}”</p><span class="meta">{{ quote.author or quote.person }}</span></section>{% endif %}
     <section class="box letgo" id="let-it-go" aria-labelledby="letgo-h">
       <span class="kick"><i>🎈</i>Let it go</span>
       <h3 id="letgo-h">Something weighing on you? Say it, then let it go.</h3>
@@ -144,30 +164,6 @@
       <div class="letgo-acts"><button type="button" class="btn" id="letgo-btn">Send it into the universe ✨</button><button type="button" class="btn2" id="letgo-again" hidden>Let go of something else</button></div>
       <p class="meta letgo-help">If it feels too heavy to let go of, you don't have to carry it alone. <a href="https://findahelpline.com" target="_blank" rel="noopener" class="act">Find someone to talk to, free</a>.</p>
     </section>
-    {% if not current_user.is_authenticated %}
-    <section class="box nudge" id="heart-nudge" {% if not liked %}hidden{% endif %}>
-      <span class="kick"><i>♥</i>Following <b id="nudge-n">{{ liked|length }}</b> <span id="nudge-w">{{ 'story' if liked|length == 1 else 'stories' }}</span> on this device</span>
-      <p class="meta">Sign in and they follow you to any device. You get a page with what happened next and stories like them, plus one email per new chapter.</p>
-      <a href="{{ url_for('account.signin') }}" class="btn">Sign in with a magic link</a>
-    </section>
-    {% endif %}
-
-  </div>
-  {% endif %}
-  <div class="lower-col">
-    {% if picks and not one_story %}
-    <section class="ogt" id="one-good-thing" data-synced="{{ 1 if current_user.is_authenticated else 0 }}">
-      <h2><span class="emo">🌱</span> Before you go: one good thing from your own day</h2>
-      <p class="meta" style="font-size:14px;max-width:640px">Writing down one good thing, most days, is one of the best-studied small habits for mood. {% if current_user.is_authenticated %}Saved to your account, where only you can read it.{% else %}This stays in your browser. We never see it. <a href="{{ url_for('account.signin') }}" class="act">Sign in</a> to keep it between devices.{% endif %}</p>
-      <label for="ogt">Today</label>
-      <textarea id="ogt" rows="2" placeholder="A neighbour waved. The soup turned out."></textarea>
-      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button type="button" class="btn2" id="ogt-save">Keep it</button><button type="button" class="meta" id="ogt-show" style="background:none;border:0;font-weight:700;cursor:pointer">Read your past entries</button></div>
-      <div class="past" id="ogt-past" hidden></div>
-    </section>
-
-    {% endif %}
-    {% if one_story or not picks %}{{ m.subscribe_box() }}{% endif %}
-    {% if quote and quote.quote %}<section class="box quotebox"><span class="kick"><i>🔖</i>A line to keep</span><p class="quote">“{{ quote.quote }}”</p><span class="meta">{{ quote.author or quote.person }}</span></section>{% endif %}
   </div>
 </section>
 
@@ -188,32 +184,19 @@
   </p>{% endif %}
 </section>
 
-<aside class="ad-side-l" aria-label="Advertisement">{{ m.ad('ad-side') }}</aside>
-<aside class="ad-side-r" aria-label="Advertisement">{{ m.ad('ad-side') }}</aside>
 {% endblock %}
 {% block scripts %}
 <script src="{{ url_for('static', filename='letgo.js') }}?v=1" defer></script>
 <script>
 (function(){
-  var KEY='peanut.ogt', ta=document.getElementById('ogt'); if(!ta) return;
-  (function(){var h=document.getElementById('heart-hint');if(!h)return;try{if(!localStorage.getItem('peanut.heart.seen')&&!document.querySelector('.like.on'))h.hidden=false;}catch(e){}})();
-  window.onLiked=function(on,d){try{localStorage.setItem('peanut.heart.seen','1');}catch(e){}var h=document.getElementById('heart-hint');if(h)h.hidden=true;
-    var nd=document.getElementById('heart-nudge');if(!nd)return;var ids={};document.querySelectorAll('.like.on').forEach(function(x){ids[x.dataset.like]=1;});var n=Object.keys(ids).length;
-    document.getElementById('nudge-n').textContent=n;document.getElementById('nudge-w').textContent=n===1?'story':'stories';nd.hidden=n===0;};
-  var synced=document.getElementById('one-good-thing').dataset.synced==='1';
-  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
-  if(synced){ fetch('/api/journal').then(function(r){return r.json();}).then(function(j){ if(j&&j.entries&&j.entries.length){ try{localStorage.setItem(KEY, JSON.stringify(j.entries));}catch(e){} } }).catch(function(){}); }
-  document.getElementById('ogt-save').onclick=function(){
-    var v=ta.value.trim(); if(!v) return;
-    var d=new Date().toISOString().slice(0,10), list=load().filter(function(x){return x.d!==d;}); list.unshift({d:d, t:v});
-    try{localStorage.setItem(KEY, JSON.stringify(list.slice(0,365)));}catch(e){}
-    ta.value='';
-    if(synced){ fetch('/api/journal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({day:d,text:v})}).then(function(){toast('Kept in your account.');}).catch(function(){toast('Kept on this device.');}); }
-    else { toast('Kept. Only on this device.'); }
-  };
-  document.getElementById('ogt-show').onclick=function(){
-    var box=document.getElementById('ogt-past'), list=load();
-    box.hidden=false; box.innerHTML=list.length?list.map(function(x){return '<div><span class="meta">'+x.d+'</span> '+x.t.replace(/</g,'&lt;')+'</div>';}).join(''):'<div class="meta">Nothing kept yet.</div>';
+  var h=document.getElementById('heart-hint');
+  if(h){ try{ if(!localStorage.getItem('peanut.heart.seen') && !document.querySelector('.like.on')) h.hidden=false; }catch(e){} }
+  window.onLiked=function(on,d){
+    try{ localStorage.setItem('peanut.heart.seen','1'); }catch(e){}
+    if(h) h.hidden=true;
+    var nd=document.getElementById('heart-nudge'); if(!nd) return;
+    var ids={}; document.querySelectorAll('.like.on').forEach(function(x){ ids[x.dataset.like]=1; }); var n=Object.keys(ids).length;
+    document.getElementById('nudge-n').textContent=n; document.getElementById('nudge-w').textContent=n===1?'story':'stories'; nd.hidden=n===0;
   };
 })();
 (function(){
@@ -298,10 +281,9 @@
   };});
 })();
 (function(){
-  var b=document.getElementById('letter-body'), btn=document.getElementById('letter-more'); if(!b||!btn) return;
-  b.classList.add('clamp');
-  if(b.scrollHeight>b.clientHeight+8){ btn.hidden=false; btn.onclick=function(){ b.classList.remove('clamp'); btn.hidden=true; }; }
-  else { b.classList.remove('clamp'); }
+  var btn=document.getElementById('letter-more'), dlg=document.getElementById('letter-dlg'); if(!btn||!dlg) return;
+  btn.onclick=function(){ if(dlg.showModal){ dlg.showModal(); } else { dlg.setAttribute('open',''); } };
+  dlg.addEventListener('click', function(ev){ if(ev.target===dlg) dlg.close(); });  // click the dimmed backdrop to close
 })();
 </script>
 {% endblock %}
