@@ -740,3 +740,17 @@ html.r-lock { overflow: hidden; }
 .sh:hover { border-color: var(--ink); color: var(--ink); }
 .sh-wa { background: #DCF8C6; border-color: #B7E59C; } .sh-native { background: var(--ink); color: #fff; border-color: var(--ink); }
 .sh-ig { background: #FCE4EC; border-color: #F5C2D3; }
+
+/* ---------- The cheeky sign-in ---------- */
+.nosign { width: min(460px, calc(100vw - 32px)); border: 0; border-radius: 28px; padding: 34px 32px 28px; background: var(--card); color: var(--ink); text-align: center; box-shadow: 0 30px 80px rgba(31,42,36,.25); }
+.nosign::backdrop { background: rgba(31,42,36,.45); backdrop-filter: blur(3px); }
+.nosign[open] { animation: ns-pop .28s cubic-bezier(.2,1.4,.4,1); }
+@keyframes ns-pop { from { transform: scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
+.ns-face { font-size: 54px; line-height: 1; margin-bottom: 10px; display: inline-block; animation: ns-wobble 2.4s ease-in-out infinite; }
+@keyframes ns-wobble { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+.nosign h2 { font-family: var(--display); font-size: 28px; font-weight: 700; margin: 0 0 12px; }
+.nosign p { font-size: 16px; line-height: 1.5; color: var(--ink-2); margin: 0 0 12px; }
+.nosign .ns-big { font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--ink); }
+.nosign .ns-ok { margin: 8px auto 14px; display: inline-flex; }
+.nosign .ns-real { display: block; font-size: 13.5px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .nosign[open], .ns-face { animation: none; } }

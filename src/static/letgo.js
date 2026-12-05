@@ -67,7 +67,28 @@
     "The ether thanks you for sharing. Now go live a little.",
     "Let go. Some days are for getting through, and you're getting through.",
     "It's gone. The world is better with you in it, worry and all.",
-    "Released. Step outside if you can; the sky's bigger than any one problem."
+    "Released. Step outside if you can; the sky's bigger than any one problem.",
+    // a bit cheeky
+    "Delivered. The universe said 'noted' and went back to its tea.",
+    "Gone. That thought has been escorted off the premises.",
+    "Sent. No reply needed, no read receipt, no follow-up meeting.",
+    "Off it goes, past the moon, waving. You don't have to wave back.",
+    "The universe has a very big inbox. It'll handle it. You go have breakfast.",
+    "Filed under 'not my problem today'. Lovely filing.",
+    "That one's someone else's weather now. Yours looks sunny.",
+    "Consider it unsubscribed.",
+    "Worry: launched. Shoulders: lowered. Snacks: recommended.",
+    "Gone faster than a free doughnut in the office.",
+    "You did the hard bit. The stars can carry the rest; they're very strong.",
+    "Released back into the wild. It was never really yours to keep.",
+    "Nice throw. That one cleared the atmosphere.",
+    "Poof. Even the cat didn't see where it went.",
+    "The universe would like you to know it has bigger things to deal with. So do you: today.",
+    "Sent with no tracking number, on purpose.",
+    "Out it goes. Close the tab on it, open a window instead.",
+    "The world is mostly okay today, and honestly so are you.",
+    "Worry deleted. No 'are you sure?' needed.",
+    "Your brain just got a little more room. Fill it with something nice.",
   ];
   window.PEANUT_SENDOFFS = SENDOFFS;  // shared with the morning ritual
   var last = -1;
