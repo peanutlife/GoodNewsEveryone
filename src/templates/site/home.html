@@ -6,6 +6,13 @@
 {% block title %}Peanutlife, today's ten good things ({{ edition_name }} edition){% endblock %}
 {% block ticker %}{% endblock %}
 {% block ogimage %}{% if picks %}{{ site_url }}{{ url_for('site.share_card', slug=picks[0].slug) }}{% else %}{{ site_url }}/static/icons/icon-512x512.png{% endif %}{% endblock %}
+{% block head %}
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":{{ (site_url ~ '/#site')|tojson }},"url":{{ (site_url ~ '/')|tojson }},"name":"Peanutlife","description":"Good news from around the world, every morning.","publisher":{"@id":{{ (site_url ~ '/#org')|tojson }}}},
+{"@type":"Organization","@id":{{ (site_url ~ '/#org')|tojson }},"name":"Peanutlife","url":{{ (site_url ~ '/')|tojson }},"logo":{{ (site_url ~ '/static/icons/icon-512x512.png')|tojson }}}{% if picks %},
+{"@type":"ItemList","name":"Today's good news","itemListElement":[{% for a in picks %}{"@type":"ListItem","position":{{ loop.index }},"url":{{ (site_url ~ url_for('site.story', slug=a.slug))|tojson }},"name":{{ ((a.enrichment or {}).get('headline') or a.title)|tojson }}}{{ ',' if not loop.last }}{% endfor %}]}{% endif %}
+]}</script>
+{% endblock %}
 {% block body %}
 {% set letter_on = ed and ed.letter %}
 <section class="wrap top2{% if not letter_on %} solo{% endif %}">

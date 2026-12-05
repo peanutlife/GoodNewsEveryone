@@ -1172,6 +1172,7 @@ def initialize_app(app):
             "Disallow: /_pipeline\n"  # internal ops JSON: model ids and token spend, nothing for readers
             "Disallow: /_edition\n"
             f"Sitemap: {app.config['SITE_URL']}/sitemap.xml\n"
+            f"Sitemap: {app.config['SITE_URL']}/news-sitemap.xml\n"
         )
         return robots_content, 200, {'Content-Type': 'text/plain; charset=utf-8'}
 
