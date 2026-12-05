@@ -805,3 +805,20 @@ def test_a_real_allowlisted_image_still_wins_over_the_drawing(client, app):
     assert f'<img src="{own}" alt="">' in story
     assert "/static/illustrations/" not in story
     assert 'class="hero t-kids"' in story  # no .art class, so it keeps the photo frame height
+
+
+def test_let_it_go_box_keeps_nothing(client, app):
+    """The 'let it go' box is client-side only: no form, no endpoint, no storage."""
+    sections = list(SECTIONS)
+    for i in range(12):
+        db.session.add(_article(i, section=sections[i % len(sections)], source=f"Src{i % 5}"))
+    db.session.commit()
+    for ed in ("global", "us", "asia"):
+        build_edition(ed, datetime.utcnow().date(), dry_run=True)
+    html = client.get("/").data.decode()
+    assert 'id="let-it-go"' in html
+    box = html[html.index('id="let-it-go"'):html.index('</section>', html.index('id="let-it-go"'))]
+    assert "<form" not in box and "name=" not in box
+    script = html[html.index('"Let it go": nothing leaves'):]
+    script = script[:script.index('})();')]
+    assert "fetch(" not in script and "localStorage" not in script and "gtag" not in script

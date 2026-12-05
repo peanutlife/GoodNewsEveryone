@@ -130,6 +130,19 @@
   {% if picks %}
   <div class="lower-col">
     {{ m.feel_box() }}
+    <section class="box letgo" id="let-it-go" aria-labelledby="letgo-h">
+      <span class="kick"><i>🎈</i>Let it go</span>
+      <h3 id="letgo-h">Something weighing on you? Say it, then let it go.</h3>
+      <p class="meta">Write down what's bothering you and send it off. It isn't saved or sent anywhere, not even to us: it leaves this page and is gone. Writing a worry down and throwing it away really does make it weigh less.</p>
+      <label for="letgo-txt" class="sr">What's on your mind</label>
+      <div class="letgo-stage">
+        <textarea id="letgo-txt" rows="3" maxlength="2000" placeholder="I'm worried that…" autocomplete="off" spellcheck="false"></textarea>
+        <div class="letgo-float" id="letgo-float" aria-hidden="true"></div>
+      </div>
+      <div class="letgo-acts"><button type="button" class="btn" id="letgo-btn">Let it go 🎈</button></div>
+      <p class="letgo-done" id="letgo-done" role="status" hidden>Gone. You said your piece, and it's out of your head now. Go on with your day. 🌤️</p>
+      <p class="meta letgo-help">If it feels too heavy to let go of, you don't have to carry it alone. <a href="https://findahelpline.com" target="_blank" rel="noopener" class="act">Find someone to talk to, free</a>.</p>
+    </section>
     {% if not current_user.is_authenticated %}
     <section class="box nudge" id="heart-nudge" {% if not liked %}hidden{% endif %}>
       <span class="kick"><i>♥</i>Following <b id="nudge-n">{{ liked|length }}</b> <span id="nudge-w">{{ 'story' if liked|length == 1 else 'stories' }}</span> on this device</span>
@@ -179,6 +192,20 @@
 {% endblock %}
 {% block scripts %}
 <script>
+(function(){
+  // "Let it go": nothing leaves the browser and nothing is stored. The words drift up and vanish.
+  var btn=document.getElementById('letgo-btn'), ta=document.getElementById('letgo-txt'); if(!btn||!ta) return;
+  var fl=document.getElementById('letgo-float'), done=document.getElementById('letgo-done');
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  btn.onclick=function(){
+    var v=ta.value.trim(); if(!v){ ta.focus(); return; }
+    fl.textContent=v; ta.value=''; ta.blur();
+    fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add(reduce?'go-calm':'go');
+    btn.disabled=true;
+    setTimeout(function(){ fl.textContent=''; fl.className='letgo-float'; done.hidden=false; btn.disabled=false; }, reduce?600:2200);
+  };
+  ta.addEventListener('input', function(){ if(!done.hidden && ta.value) done.hidden=true; });
+})();
 (function(){
   var KEY='peanut.ogt', ta=document.getElementById('ogt'); if(!ta) return;
   (function(){var h=document.getElementById('heart-hint');if(!h)return;try{if(!localStorage.getItem('peanut.heart.seen')&&!document.querySelector('.like.on'))h.hidden=false;}catch(e){}})();
