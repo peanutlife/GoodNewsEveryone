@@ -244,6 +244,7 @@ def test_digest_builds_and_sends_once_per_day(app, monkeypatch):
     monkeypatch.setattr(es.EmailService, "send_email", lambda self, to, subject, html, text_content=None: sent.append((to, subject)) or True)
     monkeypatch.setattr("src.config.config", {"testing": type("C", (), {"MAIL_USERNAME": "u", "MAIL_PASSWORD": "p", "MAIL_SERVER": "s", "MAIL_PORT": 1, "MAIL_USE_TLS": False, "MAIL_DEFAULT_SENDER": "n@x"})(), "production": None})
     monkeypatch.setenv("FLASK_ENV", "testing")
+    monkeypatch.setenv("PEANUT_DIGEST", "1")  # a local .env may switch the digest off
     assert digest.digest_due() is True
     r = digest.send_digest()
     assert r["sent"] == 1 and [s[0] for s in sent] == ["a@example.com"]
