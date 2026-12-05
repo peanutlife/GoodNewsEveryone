@@ -2,9 +2,10 @@
 {% import "site/_macros.html" as m with context %}
 {% block title %}{{ e.get('headline') or a.title }} | Peanutlife{% endblock %}
 {% block description %}{{ e.get('one_line') or a.title }}{% endblock %}
-{% block ogimage %}{{ og_image_url(a.image_url) }}{% endblock %}
+{% block ogimage %}{{ site_url }}{{ url_for('site.share_card', slug=a.slug) }}{% endblock %}
+{% block ogtype %}article{% endblock %}
 {% block head %}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":{{ (e.get('headline') or a.title)|tojson }},"datePublished":{{ (a.published.isoformat() if a.published else '')|tojson }},"image":{{ og_image_url(a.image_url)|tojson }},"author":{"@type":"Organization","name":{{ a.source_name|tojson }}},"publisher":{"@type":"Organization","name":"Peanutlife"},"isBasedOn":{{ a.link|tojson }},"description":{{ (e.get('one_line') or '')|tojson }}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":{{ (e.get('headline') or a.title)|tojson }},"datePublished":{{ (a.published.isoformat() if a.published else '')|tojson }},"image":{{ (site_url ~ url_for('site.share_card', slug=a.slug))|tojson }},"author":{"@type":"Organization","name":{{ a.source_name|tojson }}},"publisher":{"@type":"Organization","name":"Peanutlife"},"isBasedOn":{{ a.link|tojson }},"description":{{ (e.get('one_line') or '')|tojson }}}</script>
 {% endblock %}
 {% block body %}
 <main class="wrap main">
@@ -25,6 +26,7 @@
        picks which of the section's scenes, so the hero is the same drawing as the
        card the reader clicked. Decorative: it illustrates the topic, not the event,
        so alt stays empty and og:image keeps the site fallback. #}
+    {{ m.share_row(a) }}
     {% set hero = safe_image_url(a.image_url) %}
     <div class="hero t-{{ a.section or 'progress' }}{% if not hero %} art{% endif %}"><img src="{{ hero or section_art_path(a.section, a.id) }}" alt=""></div>
     {% if e.get('before') and e.get('now') %}

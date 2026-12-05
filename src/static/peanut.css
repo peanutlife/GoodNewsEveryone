@@ -550,14 +550,14 @@ img { max-width: 100%; height: auto; }
 
 /* 1 + 9: the lead story spans the row, nine more fill three even rows */
 .bright-grid { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 640px) { .bright-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bright-grid > .card:first-child { grid-column: 1 / -1; } .bright-grid > .card:nth-child(10):last-child { grid-column: 1 / -1; } }
-@media (min-width: 980px) { .bright-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bright-grid > .card:nth-child(10):last-child { grid-column: auto; } }
+@media (min-width: 640px) { .bright-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bright-grid > .cw:first-child { grid-column: 1 / -1; } .bright-grid > .cw:nth-child(10):last-child { grid-column: 1 / -1; } }
+@media (min-width: 980px) { .bright-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bright-grid > .cw:nth-child(10):last-child { grid-column: auto; } }
 @media (min-width: 640px) {
-  .bright-grid > .card:first-child { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .bright-grid > .card:first-child .pic { height: 100%; min-height: 280px; }
-  .bright-grid > .card:first-child .pad { padding: 28px 30px; justify-content: center; gap: 12px; }
-  .bright-grid > .card:first-child h3 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; }
-  .bright-grid > .card:first-child .why { font-size: 16.5px; }
+  .bright-grid > .cw:first-child .card { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .bright-grid > .cw:first-child .card .pic { height: 100%; min-height: 280px; }
+  .bright-grid > .cw:first-child .card .pad { padding: 28px 30px; justify-content: center; gap: 12px; }
+  .bright-grid > .cw:first-child .card h3 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; }
+  .bright-grid > .cw:first-child .card .why { font-size: 16.5px; }
 }
 
 .walk-wrap { padding-top: 28px; }
@@ -728,3 +728,15 @@ html.r-lock { overflow: hidden; }
 @media (max-width: 599px) { .r-step { padding: 72px 16px 28px; } .r-feels button { padding: 12px; font-size: 15px; } .r-feels button i { font-size: 30px; } .r-nav .r-btn { padding: 0 16px; height: 46px; } }
 @media (prefers-reduced-motion: reduce) { .ritual *, .ritual::before, .r-letgo::before { animation: none !important; transition: none !important; } }
 .ritual[data-step="3"] .r-dots i { background: #F3D6DE; } .ritual[data-step="3"] .r-dots i.on { background: var(--kindness-fg); }
+
+/* ---------- Sharing ---------- */
+.cw { position: relative; display: flex; min-width: 0; }
+.cw > .card { flex: 1; min-width: 0; }
+.share-fab { position: absolute; right: 14px; bottom: 14px; height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,.95); font-family: var(--display); font-weight: 600; font-size: 13px; color: var(--ink-2); cursor: pointer; opacity: .9; }
+.share-fab:hover { background: var(--ink); color: #fff; border-color: var(--ink); opacity: 1; }
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 6px; }
+.share-row .lbl { font-family: var(--display); font-weight: 600; font-size: 14px; color: var(--muted); margin-right: 4px; }
+.sh { display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); font-family: var(--display); font-weight: 600; font-size: 14px; color: var(--ink); cursor: pointer; }
+.sh:hover { border-color: var(--ink); color: var(--ink); }
+.sh-wa { background: #DCF8C6; border-color: #B7E59C; } .sh-native { background: var(--ink); color: #fff; border-color: var(--ink); }
+.sh-ig { background: #FCE4EC; border-color: #F5C2D3; }

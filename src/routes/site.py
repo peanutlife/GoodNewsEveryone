@@ -368,6 +368,27 @@ def section(slug):
                            minutes=sum((a.read_minutes or 3) for a in items))
 
 
+@site_bp.route("/share/<slug>.png")
+def share_card(slug):
+    """A story's share card: ?shape=og (1200x630, link previews) or ?shape=sq (1080x1080, Instagram)."""
+    from src.share_card import render_cached
+    shape = request.args.get("shape", "og")
+    if shape not in ("og", "sq"):
+        shape = "og"
+    a = Article.query.filter_by(slug=slug).order_by(Article.published.desc()).first()
+    if not a:
+        abort(404)
+    e = a.enrichment or {}
+    png = render_cached(e.get("headline") or a.title, e.get("why_card"), a.section,
+                        (SECTION_META.get(a.section) or {}).get("short", "Today"), a.id, shape)
+    resp = make_response(png)
+    resp.headers["Content-Type"] = "image/png"
+    resp.headers["Cache-Control"] = "public, max-age=86400"
+    if request.args.get("download"):
+        resp.headers["Content-Disposition"] = f'attachment; filename="peanutlife-{slug[:60]}.png"'
+    return resp
+
+
 @site_bp.route("/story/<slug>")
 def story(slug):
     a = Article.query.filter_by(slug=slug).order_by(Article.published.desc()).first()

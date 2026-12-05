@@ -2,6 +2,7 @@
 {% import "site/_macros.html" as m with context %}
 {% block title %}Peanutlife, today's ten good things ({{ edition_name }} edition){% endblock %}
 {% block ticker %}{% endblock %}
+{% block ogimage %}{% if picks %}{{ site_url }}{{ url_for('site.share_card', slug=picks[0].slug) }}{% else %}{{ site_url }}/static/icons/icon-512x512.png{% endif %}{% endblock %}
 {% block body %}
 {% set letter_on = ed and ed.letter %}
 <section class="wrap top2{% if not letter_on %} solo{% endif %}">
@@ -54,7 +55,7 @@
 {% if picks and not one_story %}
 <section class="wrap bright-glance" id="glance" aria-label="Today's stories">
   <div class="bright-grid">
-    {% for a in picks %}{{ m.card(a) }}{% endfor %}
+    {% for a in picks %}{{ m.card(a, share=True) }}{% endfor %}
   </div>
   {% if prev %}<a href="{{ url_for('site.yesterday') }}" class="act bright-yday">Missed yesterday's? →</a>{% endif %}
 </section>
