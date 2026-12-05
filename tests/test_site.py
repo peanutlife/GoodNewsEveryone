@@ -949,3 +949,23 @@ def test_inspiring_stories_lead_and_dry_ones_drop(app):
     assert len(pick_ten(cands[8:], "us")) == 6
     from src.enrich import ENRICH_SCHEMA
     assert "inspiring" in ENRICH_SCHEMA["required"]
+
+
+def test_morning_email_redesign(client, app, monkeypatch):
+    from src import digest
+    for i in range(12):
+        db.session.add(_article(i, section=list(SECTIONS)[i % len(SECTIONS)], source=f"Src{i % 5}"))
+    db.session.commit()
+    build_edition("global", datetime.utcnow().date(), dry_run=True)
+    from src.editions import latest_edition, articles_by_ids
+    ed = latest_edition("global")
+    picks = articles_by_ids(ed.picks)
+    body = digest.build_html(ed, picks, "https://x/unsub")
+    assert "Start your day with how the world is healing." in body
+    assert "#ritual" in body and "utm_source=email" in body and "wa.me" in body
+    assert "<img" not in body and "https://x/unsub" in body  # no pixels, one-tap unsubscribe
+    assert body.index("Read the story") < body.index("Today&#8217;s letter") if ed.letter else True  # stories first
+    subj = digest.subject_line(ed, picks)
+    assert subj.startswith("The world got a little better: ") and "!" not in subj and len(subj) <= 110
+    text = digest.build_text(ed, picks, "https://x/unsub")
+    assert "#ritual" in text and "https://x/unsub" in text
