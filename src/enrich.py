@@ -40,7 +40,7 @@ def _note_error(msg: str) -> None:
 
 ENRICH_MODEL = os.environ.get("PEANUT_ENRICH_MODEL", "claude-haiku-5-5")
 # Daily letter and standfirsts: small volume, quality matters.
-EDITOR_MODEL = os.environ.get("PEANUT_EDITOR_MODEL", "claude-opus-5-5")
+EDITOR_MODEL = os.environ.get("PEANUT_EDITOR_MODEL", "claude-haiku-5-5")  # cheapest model everywhere
 
 STYLE_PATH = os.path.join(os.path.dirname(__file__), "prompts", "style.md")
 
