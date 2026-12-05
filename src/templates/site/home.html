@@ -2,24 +2,50 @@
 {% import "site/_macros.html" as m with context %}
 {% block title %}Peanutlife, today's ten good things ({{ edition_name }} edition){% endblock %}
 {% block body %}
-<nav class="secbar" aria-label="Sections">
-  <div class="wrap">
+<section class="wrap bright-hero">
+  <h1>{% if picks %}{% if is_yesterday %}Yesterday{% else %}Today{% endif %}, {{ picks|length }} thing{{ '' if picks|length == 1 else 's' }} got better. Pick where to start.{% else %}Today's good things are on their way.{% endif %}</h1>
+  <p class="meta">
+    {% if ed %}{{ ed.day.strftime('%A %-d %B %Y') }} · {{ edition_name }} edition · {{ total_minutes }} minutes to read them all · {{ sources }} sources{% else %}The first edition is being built.{% endif %}
+    {% if not is_yesterday and picks %} · <a href="{{ url_for('site.home', one=1) }}" class="act">Just one story today</a>{% endif %}
+  </p>
+  <nav class="bright-pills" aria-label="Sections">
+    {% if picks %}<a href="#glance" class="pill p-home on">All<span class="n">{{ picks|length }}</span></a>{% endif %}
     {% for key, name in SECTIONS.items() %}{% if section_counts.get(key) %}{{ m.secpill(key, section_counts[key]) }}{% endif %}{% endfor %}
-    <a href="{{ url_for('site.dial') }}" class="pill p-dial dial-link"><i>⏱️</i>The dial</a>
-  </div>
-</nav>
+    <a href="{{ url_for('site.dial') }}" class="pill p-dial"><i>⏱️</i>The dial</a>
+  </nav>
+</section>
 <div class="wrap">{{ m.ad('ad-lead', note='') }}</div>
-<div class="wrap dateline">
+{% if picks and not one_story %}
+<section class="wrap bright-glance" id="glance" aria-label="Today's stories">
+  <div class="bright-grid">
+    {% for a in picks %}
+      {{ m.card(a) }}
+      {% if loop.index == 6 %}{{ m.ad('ad-feed') }}{% endif %}
+    {% endfor %}
+  </div>
+  {% if prev %}<a href="{{ url_for('site.yesterday') }}" class="act bright-yday">Missed yesterday's? →</a>{% endif %}
+</section>
+<section class="wrap">
+  <form class="bright-email" method="post" action="{{ url_for('auth.subscribe') }}">
+    <div class="txt">
+      <h2>Start tomorrow with good news</h2>
+      <p>The day's stories in your inbox each morning. One email, nothing else, unsubscribe in one tap.</p>
+    </div>
+    <div class="fld">
+      <label for="em-bright">Email address</label>
+      <input id="em-bright" name="email" type="email" placeholder="you@example.com" required>
+    </div>
+    <button type="submit" class="btn">Sign me up</button>
+  </form>
+</section>
+{% endif %}
+<div class="wrap dateline bright-walk-head">
   {% if stats %}<div class="counter" title="How much the software read to find the ten, counted from our own database. These are stories fetched and put in front of the model, not stories anyone read.">
     {% if stats.checked_week %}<span class="c-item"><b>{{ '{:,}'.format(stats.checked_week) }}</b> stories checked by our software this week · <b>10</b> chosen each morning</span>{% endif %}
     {% if stats.sources %}<span class="c-item"><b>{{ stats.sources }}</b> sources read every morning</span>{% endif %}
     <span class="c-item">Good news since <b>{{ stats.since }}</b></span>
   </div>{% endif %}
-  <h1><span class="emo" id="greet-emo">{% if 'morning' in greeting %}🌅{% elif 'afternoon' in greeting %}☀️{% else %}🌙{% endif %}</span> <span id="greet-word">{{ greeting }}</span> Here are {% if is_yesterday %}yesterday's{% else %}today's{% endif %} ten good things.</h1>
-  <p class="meta">
-    {% if ed %}{{ ed.day.strftime('%A %-d %B %Y') }} · {{ edition_name }} edition · {{ total_minutes }} minutes to read all ten · {{ sources }} sources{% else %}The first edition is being built.{% endif %}
-    {% if not is_yesterday and picks %} · <a href="{{ url_for('site.home', one=1) }}" class="act">Just one story today</a>{% endif %}
-  </p>
+  {% if picks %}<h2><span class="emo" id="greet-emo">{% if 'morning' in greeting %}🌅{% elif 'afternoon' in greeting %}☀️{% else %}🌙{% endif %}</span> <span id="greet-word">{{ greeting }}</span> {% if one_story %}Here's your one story.{% else %}Or take them one at a time.{% endif %}</h2>{% endif %}
 </div>
 <main class="wrap main paper">
   <div class="col">
@@ -84,16 +110,6 @@
     {% endif %}
 
     {% if not one_story %}
-    <section>
-      <div class="sec-head"><h2><span class="emo">🗞️</span> All ten at a glance</h2>{% if prev %}<a href="{{ url_for('site.yesterday') }}" class="meta">Missed yesterday's? →</a>{% endif %}</div>
-      <div class="grid rest">
-        {% for a in picks %}
-          {{ m.card(a, loop.index) }}
-          {% if loop.index == 6 %}{{ m.ad('ad-feed') }}{% endif %}
-        {% endfor %}
-      </div>
-    </section>
-
     <section class="ogt" id="one-good-thing" data-synced="{{ 1 if current_user.is_authenticated else 0 }}">
       <h2><span class="emo">🌱</span> Before you go: one good thing from your own day</h2>
       <p class="meta" style="font-size:14px;max-width:640px">Writing down one good thing, most days, is one of the best-studied small habits for mood. {% if current_user.is_authenticated %}Saved to your account, where only you can read it.{% else %}This stays in your browser. We never see it. <a href="{{ url_for('account.signin') }}" class="act">Sign in</a> to keep it between devices.{% endif %}</p>
@@ -137,7 +153,7 @@
     </section>
     {% endif %}
 
-    {{ m.subscribe_box() }}
+    {% if one_story or not picks %}{{ m.subscribe_box() }}{% endif %}
     {{ m.ad('ad-rect') }}
 
     {% if quote and quote.quote %}<section class="box quotebox"><span class="kick"><i>🔖</i>A line to keep</span><p class="quote">“{{ quote.quote }}”</p><span class="meta">{{ quote.author or quote.person }}</span></section>{% endif %}
