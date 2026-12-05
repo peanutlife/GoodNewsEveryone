@@ -29,6 +29,9 @@ SECTION_ART = frozenset(
 )
 DEFAULT_ART_SECTION = "progress"
 
+#: Newer sections borrow the closest drawings until they get their own.
+SECTION_ART_ALIAS = {"space": "science", "health": "science", "animals": "nature", "planet": "nature", "schools": "kids"}
+
 #: How many different scenes each section has: `<section>.svg`, `<section>-2.svg`
 #: and `<section>-3.svg`. One drawing per section meant a section page showed the
 #: same picture three times (PEA-15); three means two neighbours usually differ.
@@ -41,6 +44,7 @@ DEFAULT_SITE_URL = "https://www.peanutlife.com"
 def art_section(section=None) -> str:
     """The section key we have drawings for, falling back to the default."""
     key = section.strip().lower() if isinstance(section, str) else ""
+    key = SECTION_ART_ALIAS.get(key, key)
     return key if key in SECTION_ART else DEFAULT_ART_SECTION
 
 
