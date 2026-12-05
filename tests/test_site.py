@@ -932,3 +932,20 @@ def test_share_box_and_hero(client, app):
     import pathlib
     js = (pathlib.Path(__file__).resolve().parents[1] / "src/static/ritual.js").read_text()
     assert "peanutShare(" in js and "navigator.share" not in js
+
+
+def test_inspiring_stories_lead_and_dry_ones_drop(app):
+    from src.editions import pick_ten
+    cands = []
+    for i in range(14):
+        a = _article(i, source=f"Src{i}", section=list(SECTIONS)[i % len(SECTIONS)], score=8.0)
+        a.enrichment = dict(a.enrichment, inspiring=9 if i < 4 else 7 if i < 11 else 2)
+        cands.append(a)
+    picks = pick_ten(cands, "us")
+    assert len(picks) == 10
+    assert all((p.enrichment["inspiring"] or 0) >= 5 for p in picks)  # the three dry ones are out
+    assert {p.id for p in picks[:4]} == {f"id{i:03d}" for i in range(4)}  # the most inspiring lead
+    # a thin day: dry stories still fill the ten rather than publish a short list
+    assert len(pick_ten(cands[8:], "us")) == 6
+    from src.enrich import ENRICH_SCHEMA
+    assert "inspiring" in ENRICH_SCHEMA["required"]
