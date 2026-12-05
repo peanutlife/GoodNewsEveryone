@@ -6,7 +6,10 @@ from src.models.user import User, Topic, db
 from src.models.subscriber import EmailSubscriber
 from src.shared_data import article_cache
 import os
+import re
 import secrets
+
+EMAIL_SHAPE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
 auth_bp = Blueprint('auth', __name__, template_folder='../templates/auth')
@@ -200,15 +203,36 @@ def remove_saved_article(article_id):
     return redirect(url_for('auth.saved_articles'))
 
 
+def _deliverable_email(email):
+    """Return the normalised address, or None when it's malformed or its domain can't receive mail."""
+    from email_validator import validate_email, EmailNotValidError, EmailUndeliverableError
+    if not email or len(email) > 254:
+        return None
+    try:
+        return validate_email(email, check_deliverability=True).normalized
+    except EmailUndeliverableError:
+        return None
+    except EmailNotValidError:
+        return None
+    except Exception:
+        # DNS trouble on our side shouldn't turn a real reader away.
+        return email if EMAIL_SHAPE.match(email) else None
+
+
 @auth_bp.route('/subscribe', methods=['GET', 'POST'])
 def subscribe():
     if request.method == 'POST':
         email = request.form.get('email', '').strip()
 
-        # Validate email
-        if not email or '@' not in email:
-            flash('Please enter a valid email address', 'danger')
+        # Bots fill in every field; people never see this one.
+        if request.form.get('website'):
+            flash('Thank you. Ten good things and the daily letter will arrive each morning.', 'success')
             return redirect(url_for('site.home'))
+
+        email = _deliverable_email(email)
+        if not email:
+            flash('That email address doesn\'t look like it can receive mail. Please check it and try again.', 'danger')
+            return redirect(url_for('site.home', _anchor='subscribe'))
 
         # Check if already subscribed
         existing = EmailSubscriber.query.filter_by(email=email).first()
@@ -235,13 +259,17 @@ def subscribe():
     return redirect(url_for('site.home', _anchor='subscribe'))
 
 
-@auth_bp.route('/unsubscribe/<token>')
+@auth_bp.route('/unsubscribe/<token>', methods=['GET', 'POST'])
 def unsubscribe(token):
     subscriber = EmailSubscriber.query.filter_by(unsubscribe_token=token).first()
 
     if subscriber:
         subscriber.is_active = False
         db.session.commit()
+    if request.method == 'POST':
+        # One-click unsubscribe from the mail app (RFC 8058): no page, no confirmation step.
+        return ('', 200)
+    if subscriber:
         flash('Unsubscribed. No more emails from us.', 'info')
     else:
         flash('Invalid unsubscribe link', 'danger')

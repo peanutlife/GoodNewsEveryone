@@ -173,7 +173,8 @@ def send_digest(edition: str = DIGEST_EDITION, test_email: str | None = None, fo
             import secrets
             sub.unsubscribe_token = secrets.token_urlsafe(32)
         unsub = f"{SITE}/unsubscribe/{sub.unsubscribe_token}"
-        ok = svc.send_email(sub.email, subject, build_html(ed, picks, unsub), text_content=build_text(ed, picks, unsub))
+        ok = svc.send_email(sub.email, subject, build_html(ed, picks, unsub), text_content=build_text(ed, picks, unsub),
+                            unsubscribe_url=unsub)
         if ok:
             sub.last_sent_at = datetime.utcnow()
             sub.total_emails_sent = (sub.total_emails_sent or 0) + 1

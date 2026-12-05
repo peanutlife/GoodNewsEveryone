@@ -241,23 +241,47 @@ def test_digest_builds_and_sends_once_per_day(app, monkeypatch):
     sent = []
     monkeypatch.setattr(digest, "DIGEST_HOUR", 0)
     import src.email_service as es
-    monkeypatch.setattr(es.EmailService, "send_email", lambda self, to, subject, html, text_content=None: sent.append((to, subject)) or True)
+    monkeypatch.setattr(es.EmailService, "send_email", lambda self, to, subject, html, text_content=None, unsubscribe_url=None: sent.append((to, subject, unsubscribe_url)) or True)
     monkeypatch.setattr("src.config.config", {"testing": type("C", (), {"MAIL_USERNAME": "u", "MAIL_PASSWORD": "p", "MAIL_SERVER": "s", "MAIL_PORT": 1, "MAIL_USE_TLS": False, "MAIL_DEFAULT_SENDER": "n@x"})(), "production": None})
     monkeypatch.setenv("FLASK_ENV", "testing")
     monkeypatch.setenv("PEANUT_DIGEST", "1")  # a local .env may switch the digest off
     assert digest.digest_due() is True
     r = digest.send_digest()
     assert r["sent"] == 1 and [s[0] for s in sent] == ["a@example.com"]
+    assert sent[0][2].endswith("/unsubscribe/tok-a")  # one-click List-Unsubscribe target
     assert digest.digest_due() is False  # everyone active has today's
     assert digest.send_digest()["skipped"] == 1
 
 
-def test_subscribe_redirects_to_new_home(client, app):
+def test_subscribe_redirects_to_new_home(client, app, monkeypatch):
+    monkeypatch.setattr("src.routes.auth._deliverable_email", lambda e: e)  # no DNS lookups in tests
     r = client.post("/subscribe", data={"email": "new@example.com"})
     assert r.status_code == 302 and r.headers["Location"].endswith("/")
     r = client.get("/")
     assert b"Thank you" in r.data
     assert client.post("/_pipeline/digest").status_code == 401
+
+
+def test_subscribe_screens_out_bots_and_bad_addresses(client, app, monkeypatch):
+    from src.models.subscriber import EmailSubscriber
+    from src.routes.auth import _deliverable_email
+    monkeypatch.setattr("src.routes.auth._deliverable_email", lambda e: e)
+    client.post("/subscribe", data={"email": "bot@example.org", "website": "http://spam"})
+    assert EmailSubscriber.query.filter_by(email="bot@example.org").first() is None  # honeypot filled
+    monkeypatch.undo()
+    assert _deliverable_email("not an email") is None and _deliverable_email("") is None
+    client.post("/subscribe", data={"email": "no-at-sign"})
+    assert EmailSubscriber.query.count() == 0
+
+
+def test_one_click_unsubscribe_post(client, app):
+    from src.models.subscriber import EmailSubscriber
+    db.session.add(EmailSubscriber(email="c@example.com", unsubscribe_token="tok-c", is_active=True))
+    db.session.commit()
+    r = client.post("/unsubscribe/tok-c", data={"List-Unsubscribe": "One-Click"})
+    assert r.status_code == 200
+    assert EmailSubscriber.query.filter_by(email="c@example.com").first().is_active is False
+    assert client.post("/unsubscribe/unknown").status_code == 200  # never leak which tokens exist
 
 
 def test_reader_counter_counts_once_per_day(client, app):

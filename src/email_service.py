@@ -21,14 +21,18 @@ class EmailService:
         self.sender = config.MAIL_DEFAULT_SENDER
         self.last_error = None
 
-    def send_email(self, to_email, subject, html_content, text_content=None):
+    def send_email(self, to_email, subject, html_content, text_content=None, unsubscribe_url=None):
         """Send an email (multipart: plain text first, then HTML)."""
         try:
             msg = MIMEMultipart('alternative')
             msg['Subject'] = subject
             msg['From'] = self.sender if '<' in str(self.sender) else f"Peanutlife <{self.sender}>"
             msg['To'] = to_email
-            msg['List-Unsubscribe'] = '<mailto:' + str(self.username or self.sender) + '?subject=unsubscribe>'
+            if unsubscribe_url:
+                # One-click unsubscribe (RFC 8058): Gmail and Yahoo show an "Unsubscribe" button that POSTs here,
+                # so people leave cleanly instead of pressing "Report spam".
+                msg['List-Unsubscribe'] = f'<{unsubscribe_url}>'
+                msg['List-Unsubscribe-Post'] = 'List-Unsubscribe=One-Click'
 
             if text_content:
                 msg.attach(MIMEText(text_content, 'plain', 'utf-8'))

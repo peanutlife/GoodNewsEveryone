@@ -76,6 +76,7 @@
   <p class="meta" style="font-size:14px">{{ blurb }}</p>
   <label for="em-{{ title|length }}">Email</label>
   <input id="em-{{ title|length }}" name="email" type="email" placeholder="you@example.com" required>
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
   <button type="submit" class="btn">Subscribe</button>
 </form>
 {%- endmacro %}
