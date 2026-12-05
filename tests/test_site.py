@@ -819,6 +819,8 @@ def test_let_it_go_box_keeps_nothing(client, app):
     assert 'id="let-it-go"' in html
     box = html[html.index('id="let-it-go"'):html.index('</section>', html.index('id="let-it-go"'))]
     assert "<form" not in box and "name=" not in box
-    script = html[html.index('"Let it go": nothing leaves'):]
-    script = script[:script.index('})();')]
-    assert "fetch(" not in script and "localStorage" not in script and "gtag" not in script
+    import pathlib
+    js = (pathlib.Path(__file__).resolve().parents[1] / "src/static/letgo.js").read_text()
+    for leak in ("fetch(", "XMLHttpRequest", "sendBeacon", "localStorage", "sessionStorage", "cookie", "gtag", "dataLayer"):
+        assert leak not in js, leak
+    assert js.count('"') > 100  # a big pool of send-off messages
