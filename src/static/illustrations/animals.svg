@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<!-- Peanutlife section art, "Animals": baby sea turtles heading for the sea at sunrise. Original flat drawing. -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBD9A8"/><stop offset="1" stop-color="#F7C2A0"/></linearGradient></defs>
+<rect width="480" height="270" fill="url(#g)"/>
+<circle cx="360" cy="112" r="34" fill="#F2A65A"/>
+<path d="M0 118 H480 V170 H0Z" fill="#5BA7B5"/>
+<g stroke="#BFE3E6" stroke-width="3" stroke-linecap="round"><path d="M40 132 h40 M150 144 h50 M300 130 h44 M380 150 h60 M330 124 h60"/></g>
+<path d="M0 160 C 80 150 160 170 240 160 C 320 150 400 168 480 158 V174 H0Z" fill="#F7F2EA"/>
+<path d="M0 170 C 120 164 240 172 480 166 V270 H0Z" fill="#EBCB98"/>
+<g fill="#D9B27C"><circle cx="60" cy="230" r="3"/><circle cx="140" cy="250" r="2.5"/><circle cx="420" cy="236" r="3"/><circle cx="330" cy="256" r="2.5"/></g>
+<g fill="none"><g transform="translate(150 206) rotate(-10)"><ellipse rx="16" ry="12" fill="#3F8F4E"/><circle cy="-16" r="6" fill="#6BAF6B"/><path d="M-14 -6 l-10 -6 M14 -6 l10 -6 M-12 8 l-8 6 M12 8 l8 6" stroke="#6BAF6B" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(250 196) rotate(6)"><ellipse rx="16" ry="12" fill="#4E9A5A"/><circle cy="-16" r="6" fill="#6BAF6B"/><path d="M-14 -6 l-10 -6 M14 -6 l10 -6 M-12 8 l-8 6 M12 8 l8 6" stroke="#6BAF6B" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(330 222) rotate(-4)"><ellipse rx="16" ry="12" fill="#3F8F4E"/><circle cy="-16" r="6" fill="#6BAF6B"/><path d="M-14 -6 l-10 -6 M14 -6 l10 -6 M-12 8 l-8 6 M12 8 l8 6" stroke="#6BAF6B" stroke-width="5" stroke-linecap="round"/></g></g>
+<g stroke="#C9A06A" stroke-width="2" stroke-dasharray="3 5"><path d="M150 226 v40 M250 216 v50 M330 242 v26"/></g>
+</svg>

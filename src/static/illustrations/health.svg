@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<!-- Peanutlife section art, "Health": a runner on a park path at sunrise. Original flat drawing. -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE3C6"/><stop offset="1" stop-color="#F9F0E0"/></linearGradient></defs>
+<rect width="480" height="270" fill="url(#g)"/>
+<circle cx="380" cy="100" r="40" fill="#F7C46A"/>
+<path d="M0 170 C 100 150 200 164 300 152 C 380 144 440 156 480 150 V270 H0Z" fill="#9CCB8E"/>
+<path d="M0 270 C 120 230 260 214 480 206 V226 C 300 232 170 246 70 270Z" fill="#E8D2B0"/>
+<g fill="#5FA05A"><circle cx="70" cy="146" r="26"/><circle cx="96" cy="136" r="22"/><circle cx="430" cy="140" r="20"/></g><path d="M82 150 v30 M430 150 v26" stroke="#7A5A3A" stroke-width="6"/>
+<path d="M60 112 h40 l10 -18 10 34 10 -24 8 8 h40" stroke="#E8577E" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="252" cy="96" r="14" fill="#B2641A"/>
+<path d="M248 112 l-10 50" stroke="#4FB3A9" stroke-width="20" stroke-linecap="round"/>
+<path d="M244 122 l-24 14 -10 -12 M246 124 l24 6 10 -16" stroke="#B2641A" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M238 162 l-26 20 -8 24 M240 162 l20 16 22 -2" stroke="#3B4A5E" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#E8577E"><ellipse cx="202" cy="208" rx="10" ry="5"/><ellipse cx="288" cy="176" rx="10" ry="5"/></g>
+<g stroke="#D9C4A0" stroke-width="3" stroke-linecap="round"><path d="M170 150 h-26 M176 170 h-34 M182 190 h-22"/></g>
+</svg>

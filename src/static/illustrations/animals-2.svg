@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<!-- Peanutlife section art, "Animals" variant 2: an elephant and her calf under an acacia. Original flat drawing. -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E3B0"/><stop offset="1" stop-color="#F2C98A"/></linearGradient></defs>
+<rect width="480" height="270" fill="url(#g)"/>
+<circle cx="100" cy="90" r="30" fill="#F2A65A" opacity=".8"/>
+<path d="M0 200 C 120 188 240 196 480 186 V270 H0Z" fill="#D9A766"/>
+<path d="M0 226 C 140 216 300 226 480 218 V270 H0Z" fill="#C48E4E"/>
+<path d="M380 196 V130" stroke="#7A5A3A" stroke-width="8"/><path d="M380 150 l-24 -22 M380 140 l22 -18" stroke="#7A5A3A" stroke-width="5"/>
+<ellipse cx="380" cy="112" rx="64" ry="18" fill="#6B8F4E"/><ellipse cx="370" cy="102" rx="40" ry="12" fill="#7FA35C"/>
+<g fill="#8E8A92"><ellipse cx="220" cy="160" rx="62" ry="40"/><rect x="174" y="176" width="20" height="40" rx="8"/><rect x="204" y="180" width="20" height="36" rx="8"/><rect x="236" y="180" width="20" height="36" rx="8"/><rect x="262" y="176" width="20" height="40" rx="8"/>
+<circle cx="160" cy="138" r="30"/><path d="M140 150 C 128 174 132 196 146 210" stroke="#8E8A92" stroke-width="16" fill="none" stroke-linecap="round"/></g>
+<ellipse cx="176" cy="134" rx="20" ry="26" fill="#A6A2AA"/><circle cx="150" cy="130" r="3.5" fill="#1F2A24"/>
+<g fill="#A6A2AA"><ellipse cx="308" cy="186" rx="30" ry="20"/><rect x="286" y="194" width="12" height="24" rx="5"/><rect x="318" y="194" width="12" height="24" rx="5"/><circle cx="282" cy="174" r="17"/><path d="M270 182 C 264 194 266 204 272 210" stroke="#A6A2AA" stroke-width="9" fill="none" stroke-linecap="round"/></g>
+<ellipse cx="292" cy="172" rx="10" ry="13" fill="#BDB9C0"/><circle cx="276" cy="170" r="2.5" fill="#1F2A24"/>
+</svg>

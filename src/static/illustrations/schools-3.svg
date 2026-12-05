@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<!-- Peanutlife section art, "Schools" variant 3: graduation caps thrown into a blue sky. Original flat drawing. -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD0EC"/><stop offset="1" stop-color="#E6F3F8"/></linearGradient></defs>
+<rect width="480" height="270" fill="url(#g)"/>
+<g fill="#FFFFFF"><ellipse cx="90" cy="70" rx="40" ry="12"/><ellipse cx="390" cy="200" rx="50" ry="14"/></g>
+<g transform="translate(200 90) rotate(-14)"><path d="M-44 0 L0 -20 L44 0 L0 20Z" fill="#2B2F5C"/><path d="M-24 8 v18 c 16 10 32 10 48 0 v-18 L0 20Z" fill="#3B4280"/><path d="M0 0 l30 14 v22" stroke="#F2C14E" stroke-width="3" fill="none"/><circle cx="30" cy="38" r="4" fill="#F2C14E"/></g>
+<g transform="translate(310 130) rotate(16)"><path d="M-36 0 L0 -16 L36 0 L0 16Z" fill="#2B2F5C"/><path d="M-20 6 v14 c 13 8 27 8 40 0 v-14 L0 16Z" fill="#3B4280"/><path d="M0 0 l-24 12 v18" stroke="#E8577E" stroke-width="3" fill="none"/><circle cx="-24" cy="32" r="3.5" fill="#E8577E"/></g>
+<g transform="translate(130 170) rotate(8)"><path d="M-30 0 L0 -13 L30 0 L0 13Z" fill="#2B2F5C"/><path d="M-16 5 v12 c 11 7 21 7 32 0 v-12 L0 13Z" fill="#3B4280"/><path d="M0 0 l20 10 v14" stroke="#4FB3A9" stroke-width="3" fill="none"/></g>
+<g fill="#F2C14E"><path d="M380 70 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M90 130 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/></g>
+<g fill="#E8577E"><rect x="250" y="60" width="8" height="4" transform="rotate(30 254 62)"/><rect x="420" y="120" width="8" height="4"/><rect x="60" y="110" width="8" height="4" transform="rotate(-20 64 112)"/></g>
+<g fill="#4FB3A9"><rect x="340" y="50" width="8" height="4" transform="rotate(-30 344 52)"/><rect x="230" y="200" width="8" height="4"/></g>
+</svg>

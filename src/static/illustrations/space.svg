@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<!-- Peanutlife section art, "Space": a rocket lifting off at dusk under the first stars. Original flat drawing. -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2F5C"/><stop offset=".6" stop-color="#6C5B8E"/><stop offset="1" stop-color="#E8A87C"/></linearGradient></defs>
+<rect width="480" height="270" fill="url(#g)"/>
+<g fill="#FFF6DF"><circle cx="60" cy="40" r="2"/><circle cx="120" cy="80" r="1.6"/><circle cx="170" cy="30" r="2.2"/><circle cx="330" cy="50" r="1.8"/><circle cx="400" cy="90" r="2"/><circle cx="440" cy="34" r="1.6"/><circle cx="260" cy="24" r="1.4"/><circle cx="96" cy="130" r="1.4"/></g>
+<path d="M392 58 a22 22 0 1 0 18 34 a18 18 0 1 1 -18 -34z" fill="#F7E3B0"/>
+<path d="M0 222 C 80 206 140 214 220 208 C 300 202 380 214 480 206 V270 H0Z" fill="#3B4A5E"/>
+<g fill="#F3E6DA"><circle cx="204" cy="214" r="22"/><circle cx="236" cy="222" r="26"/><circle cx="270" cy="214" r="20"/><circle cx="182" cy="228" r="16"/><circle cx="292" cy="228" r="16"/></g>
+<path d="M226 196 h20 l-4 18 h-12z" fill="#F2A65A"/><path d="M230 196 h12 l-3 12 h-6z" fill="#F7D36A"/>
+<path d="M236 70 C 252 88 256 120 252 196 H220 C 216 120 220 88 236 70Z" fill="#F7F2EA"/>
+<path d="M236 70 C 244 79 249 92 251 106 H221 C 223 92 228 79 236 70Z" fill="#E8577E"/>
+<circle cx="236" cy="134" r="10" fill="#6C7BD9" stroke="#3B4A5E" stroke-width="4"/>
+<path d="M220 164 l-18 34 h18z M252 164 l18 34 h-18z" fill="#E8577E"/>
+<path d="M236 168 v28" stroke="#D9CFC2" stroke-width="3"/>
+</svg>
