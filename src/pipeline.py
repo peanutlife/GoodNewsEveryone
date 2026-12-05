@@ -361,6 +361,11 @@ def run(dry_run: bool = False, limit: int = ENRICH_LIMIT, editions_only: bool = 
         logger.info("Enriched %d articles (%s)", n, "dry run" if dry_run else "Claude")
     PROGRESS["stage"] = "building editions"
     built = build_all_editions(dry_run=dry_run)
+    try:
+        from src.translate import translate_edition
+        log_event("stage", f"Spanish edition: {translate_edition('global', dry_run=dry_run)} stories translated")
+    except Exception as e:  # the Spanish page is a bonus, never a reason to fail the run
+        log_event("error", f"Spanish translation failed: {e!r}")
     PROGRESS.update(stage="idle", finished=datetime.utcnow().isoformat(timespec="seconds"))
     log_event("stage", "run finished: " + ", ".join(f"{b.edition}={len(b.picks or [])}" for b in built))
     for ed in built:
