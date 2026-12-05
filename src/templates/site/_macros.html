@@ -44,7 +44,7 @@
     <span class="meta">{{ a.source_name }} · {{ a.read_minutes or 3 }} min</span>
   </div>
 </a>
-{% if share %}<button type="button" class="share-fab" data-share="{{ site_url }}{{ url_for('site.story', slug=a.slug) }}" data-share-title="{{ e.get('headline') or a.title }}" aria-label="Share this good news">↗ Share</button></div>{% endif %}
+{% if share %}<div class="card-acts">{{ like_btn(a, small=True) }}<button type="button" class="share-fab" data-share="{{ site_url }}{{ url_for('site.story', slug=a.slug) }}" data-share-title="{{ e.get('headline') or a.title }}" aria-label="Share this good news">↗ Share</button></div></div>{% endif %}
 {%- endmacro %}
 
 {# One row of share buttons. Links only (no third-party scripts, no tracking pixels). #}

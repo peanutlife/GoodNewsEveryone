@@ -123,7 +123,7 @@
 
 {% if picks and not one_story %}
 <section class="wrap">
-  <form class="bright-email" method="post" action="{{ url_for('auth.subscribe') }}">
+  <form class="bright-email" id="subscribe" method="post" action="{{ url_for('auth.subscribe') }}">
     <div class="txt">
       <h2>Start tomorrow with good news</h2>
       <p>The day's stories in your inbox each morning. One email, nothing else, unsubscribe in one tap.</p>
