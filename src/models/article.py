@@ -36,7 +36,22 @@ SECTION_META = {
     "progress": {"short": "Progress", "icon": "🚀"},
 }
 
-REGIONS = ["global", "us", "uk", "eu", "east_asia", "south_asia", "africa", "latam"]
+REGIONS = ["global", "us", "canada", "uk", "eu", "russia", "east_asia", "sea", "south_asia",
+           "oceania", "mideast", "africa", "latam"]
+
+# Told to the model so story_region is where the story happened, not who reported it.
+REGION_GUIDE = (
+    "Where the story happened (not the publisher's country). us = United States; "
+    "canada = Canada, Mexico and the rest of North America, Central America and the Caribbean; "
+    "uk = United Kingdom and Ireland; eu = the rest of Europe, including Ukraine, Turkey, Iceland, Norway, Switzerland; "
+    "russia = Russia, Belarus, the Caucasus and Central Asia; "
+    "east_asia = ONLY Japan, South Korea, North Korea, China, Taiwan, Hong Kong, Macau, Mongolia; "
+    "sea = Southeast Asia: Singapore, Malaysia, Indonesia, Thailand, Vietnam, the Philippines, Cambodia, Laos, Myanmar, Brunei, Timor-Leste; "
+    "south_asia = India, Pakistan, Bangladesh, Sri Lanka, Nepal, Bhutan, Maldives, Afghanistan; "
+    "oceania = Australia, New Zealand and the Pacific islands; mideast = the Middle East; "
+    "africa = all of Africa; latam = South America; "
+    "global = worldwide, several continents, space, or no specific place."
+)
 
 
 class Article(db.Model):

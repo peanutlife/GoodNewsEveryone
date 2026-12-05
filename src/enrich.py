@@ -18,7 +18,7 @@ from datetime import datetime
 
 import anthropic
 
-from src.models.article import REGIONS, SECTIONS
+from src.models.article import REGION_GUIDE, REGIONS, SECTIONS
 
 logger = logging.getLogger(__name__)
 
@@ -58,7 +58,7 @@ ENRICH_SCHEMA = {
         "score": {"type": "number",
                   "description": "Editorial strength: 9-10 lead story, 7-8 solid, 5-6 filler, under 5 skip"},
         "section": {"type": "string", "enum": list(SECTIONS.keys())},
-        "story_region": {"type": "string", "enum": REGIONS},
+        "story_region": {"type": "string", "enum": REGIONS, "description": REGION_GUIDE},
         "kid_safe": {"type": "boolean"},
         "tone": {"type": "string", "enum": TONES},
         "read_minutes": {"type": "integer"},
