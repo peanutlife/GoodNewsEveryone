@@ -698,6 +698,8 @@ def initialize_app(app):
     app.jinja_env.globals["safe_image_url"] = safe_image_url
     app.jinja_env.globals["og_image_url"] = og_image_url
     app.jinja_env.globals["section_art_path"] = section_art_path
+    from src.i18n import LANGS as _LANGS, UI as _UI, browser_lang as _browser_lang
+    app.jinja_env.globals.update(i18n_langs=_LANGS, i18n_ui=_UI, browser_lang=_browser_lang)
 
     @app.after_request
     def noindex_legacy_articles(resp):
@@ -1249,7 +1251,7 @@ def initialize_app(app):
         # New site: editions, sections, dial, enriched stories
         try:
             from src.models.article import SECTIONS as _SECTIONS, Article as _Article
-            for path in ["/es", "/edition/global", "/edition/us", "/edition/asia", "/dial", "/promise", "/yesterday"] + [f"/section/{k}" for k in _SECTIONS]:
+            for path in ["/es", "/hi", "/edition/global", "/edition/us", "/edition/asia", "/dial", "/promise", "/yesterday"] + [f"/section/{k}" for k in _SECTIONS]:
                 sitemap_xml += f'''
     <url>
         <loc>{site}{path}</loc>
