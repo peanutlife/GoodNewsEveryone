@@ -516,3 +516,6 @@ img { max-width: 100%; height: auto; }
 .bright-walk-head { padding-top: 32px; }
 .bright-walk-head h2 { font-family: var(--display); font-size: 26px; font-weight: 600; }
 .bright-walk-head::after { display: none; }
+
+/* sign-up honeypot: hidden from people, filled in by bots */
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
