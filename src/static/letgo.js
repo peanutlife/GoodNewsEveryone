@@ -1,7 +1,7 @@
 /* "Let it go": the reader's words rise into a night sky and vanish; a kind send-off comes back.
    Nothing the reader writes leaves this function: no network calls, no storage, no analytics. */
 (function () {
-  var box = document.getElementById('let-it-go'); if (!box) return;
+  var box = document.getElementById('let-it-go');
   var btn = document.getElementById('letgo-btn'), ta = document.getElementById('letgo-txt');
   var fl = document.getElementById('letgo-float'), orb = document.getElementById('letgo-orb');
   var reply = document.getElementById('letgo-reply'), again = document.getElementById('letgo-again');
@@ -69,9 +69,11 @@
     "It's gone. The world is better with you in it, worry and all.",
     "Released. Step outside if you can; the sky's bigger than any one problem."
   ];
+  window.PEANUT_SENDOFFS = SENDOFFS;  // shared with the morning ritual
   var last = -1;
   function pick() { var i; do { i = Math.floor(Math.random() * SENDOFFS.length); } while (i === last && SENDOFFS.length > 1); last = i; return SENDOFFS[i]; }
 
+  if (!box || !btn) { return; }
   btn.onclick = function () {
     var v = ta.value.trim(); if (!v) { ta.focus(); return; }
     fl.textContent = v; ta.value = ''; ta.blur(); v = null;

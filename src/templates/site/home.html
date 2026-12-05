@@ -12,8 +12,8 @@
     </p>
     {% if picks and not is_yesterday %}
     <div class="top-acts">
-      {% if not one_story %}<button type="button" class="btn walk-open" data-walk-open>👣 Read them one at a time</button>
-      <a href="{{ url_for('site.home', one=1) }}" class="btn2">Just one story today</a>{% else %}<a href="{{ url_for('site.home') }}" class="btn2">Show all {{ picks|length }}</a>{% endif %}
+      {% if not one_story %}<a href="#ritual" class="btn ritual-open" data-ritual-open>🌅 Start your morning ritual</a>
+      <button type="button" class="btn2" data-walk-open>Read them one at a time</button>{% else %}<a href="{{ url_for('site.home') }}" class="btn2">Show all {{ picks|length }}</a>{% endif %}
     </div>
     {% endif %}
   </div>
@@ -134,6 +134,7 @@
 </section>
 {% endif %}
 
+{% if picks and not is_yesterday and not one_story %}{% include "site/_ritual.html" %}{% endif %}
 <section class="wrap lower" aria-label="For you">
   <div class="lower-col">
     {% if picks %}{{ m.feel_box() }}{% endif %}
@@ -186,7 +187,8 @@
 
 {% endblock %}
 {% block scripts %}
-<script src="{{ url_for('static', filename='letgo.js') }}?v=1" defer></script>
+<script src="{{ url_for('static', filename='letgo.js') }}?v=2" defer></script>
+<script src="{{ url_for('static', filename='ritual.js') }}?v=1" defer></script>
 <script>
 (function(){
   var h=document.getElementById('heart-hint');
