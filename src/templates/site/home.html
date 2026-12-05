@@ -6,6 +6,9 @@
 {% block title %}Peanutlife, today's ten good things ({{ edition_name }} edition){% endblock %}
 {% block ticker %}{% endblock %}
 {% block ogimage %}{% if picks %}{{ site_url }}{{ url_for('site.share_card', slug=picks[0].slug) }}{% else %}{{ site_url }}/static/icons/icon-512x512.png{% endif %}{% endblock %}
+{% block alternates %}{% if not is_yesterday %}<link rel="alternate" hreflang="en" href="{{ site_url }}/">
+<link rel="alternate" hreflang="es" href="{{ site_url }}/es">
+<link rel="alternate" hreflang="x-default" href="{{ site_url }}/">{% endif %}{% endblock %}
 {% block head %}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":{{ (site_url ~ '/#site')|tojson }},"url":{{ (site_url ~ '/')|tojson }},"name":"Peanutlife","description":"Good news from around the world, every morning.","publisher":{"@id":{{ (site_url ~ '/#org')|tojson }}}},
@@ -17,6 +20,7 @@
 {% set letter_on = ed and ed.letter %}
 <section class="wrap top2{% if not letter_on %} solo{% endif %}">
   <div class="top-main">
+    {% if not is_yesterday and (request.headers.get('Accept-Language', '')[:2]|lower) == 'es' %}<a class="es-hint" href="{{ url_for('site.es_home') }}" lang="es">¿Prefieres leerlo en español? Peanutlife en español →</a>{% endif %}
     <h1>{% if picks %}The world got a little better {% if is_yesterday %}yesterday{% else %}today{% endif %}.{% else %}Today's good things are on their way.{% endif %}</h1>
     {% if picks %}<a class="hero-how" href="#today">Here's how, in {{ picks|length }} good thing{{ '' if picks|length == 1 else 's' }} →</a>{% endif %}
     <p class="meta">

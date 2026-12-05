@@ -438,6 +438,34 @@ def story(slug):
                            thread=thread if len(thread) > 1 else [], root=root)
 
 
+SECTION_ES = {"kids": "Niños", "politics": "Leyes y líderes", "nature": "Naturaleza", "sports": "Deportes",
+              "science": "Ciencia", "kindness": "Bondad", "culture": "Cultura", "progress": "Progreso",
+              "space": "Espacio", "health": "Salud", "animals": "Animales", "planet": "Planeta", "schools": "Escuelas"}
+
+
+@site_bp.route("/es")
+def es_home():
+    """Peanutlife en español: the global ten, translated once a day by the pipeline."""
+    ed, picks, _, _ = _edition_payload("global")
+    picks = [a for a in picks if (a.enrichment or {}).get("es")]
+    resp = make_response(render_template("site/es_home.html", ed=ed, picks=picks, page_lang="es",
+                                         section_es=SECTION_ES,
+                                         total_minutes=sum((a.read_minutes or 3) for a in picks)))
+    resp.headers["Cache-Control"] = "private, no-store"
+    return resp
+
+
+@site_bp.route("/es/story/<slug>")
+def es_story(slug):
+    a = Article.query.filter_by(slug=slug).order_by(Article.published.desc()).first()
+    if not a:
+        abort(404)
+    es = (a.enrichment or {}).get("es")
+    if not es:
+        return redirect(url_for("site.story", slug=slug))
+    return render_template("site/es_story.html", a=a, es=es, page_lang="es", section_es=SECTION_ES)
+
+
 @site_bp.route("/dial")
 def dial():
     try:

@@ -796,3 +796,7 @@ html.r-lock { overflow: hidden; }
 .p-planet { background: var(--planet-bg); color: var(--planet-fg); } .c-planet { color: var(--planet-fg); } .t-planet, .story .hero.t-planet { background: var(--planet-bg); } .tk-items a.c-planet b { background: var(--planet-bg); color: var(--planet-fg); }
 .p-schools { background: var(--schools-bg); color: var(--schools-fg); } .c-schools { color: var(--schools-fg); } .t-schools, .story .hero.t-schools { background: var(--schools-bg); } .tk-items a.c-schools b { background: var(--schools-bg); color: var(--schools-fg); }
 .secbar .pill.p-home, .secbar .pill.p-home:hover, .secbar .pill.p-dial, .secbar .pill.p-dial:hover { color: #fff; }
+
+/* "¿En español?" hint for Spanish-speaking browsers */
+.es-hint { display: inline-block; margin: 0 0 10px; padding: 6px 14px; border-radius: 999px; background: #FFE9A8; color: #1F2A24; font-weight: 600; font-size: 15px; text-decoration: none; }
+.es-hint:hover { text-decoration: underline; }

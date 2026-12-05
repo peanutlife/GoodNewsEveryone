@@ -1249,7 +1249,7 @@ def initialize_app(app):
         # New site: editions, sections, dial, enriched stories
         try:
             from src.models.article import SECTIONS as _SECTIONS, Article as _Article
-            for path in ["/edition/global", "/edition/us", "/edition/asia", "/dial", "/promise", "/yesterday"] + [f"/section/{k}" for k in _SECTIONS]:
+            for path in ["/es", "/edition/global", "/edition/us", "/edition/asia", "/dial", "/promise", "/yesterday"] + [f"/section/{k}" for k in _SECTIONS]:
                 sitemap_xml += f'''
     <url>
         <loc>{site}{path}</loc>

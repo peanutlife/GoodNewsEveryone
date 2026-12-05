@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ page_lang or 'en' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Peanutlife, ten good things a day{% endblock %}</title>
 <meta name="description" content="{% block description %}Ten true stories a day about things getting better, summarised with AI from the publishers who reported them. Global, US and East Asia editions.{% endblock %}">
 <link rel="canonical" href="{{ canonical_url }}">
+{% block alternates %}{% endblock %}
 <meta property="og:site_name" content="Peanutlife">
 <meta property="og:title" content="{{ self.title() }}">
 <meta property="og:description" content="{{ self.description() }}">
@@ -20,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='peanut.css') }}?v=18">
+<link rel="stylesheet" href="{{ url_for('static', filename='peanut.css') }}?v=19">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V4SHHF8RVX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-V4SHHF8RVX');</script>
 {% if config.get('ADS_ENABLED', True) %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4295146235414490" crossorigin="anonymous"></script>{% endif %}
