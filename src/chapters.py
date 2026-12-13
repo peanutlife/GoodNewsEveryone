@@ -123,7 +123,7 @@ def chapter_time(c: Article) -> datetime:
             return datetime.fromisoformat(raw)
         except ValueError:
             pass
-    return c.enriched_at or c.published or datetime.utcnow()
+    return c.enriched_at or c.published or datetime.min  # unknown time: never counts as new
 
 
 def link_chapters(limit: int = 150, judge=None, dry_run: bool = False) -> int:
@@ -206,6 +206,7 @@ def notify_chapters() -> dict:
     svc = EmailService(cfg)
     sent = failed = 0
     likes = Like.query.filter(Like.user_id.isnot(None)).all()
+    told: set[tuple[int, int]] = set()  # (user, thread) already emailed in this run
     for lk in likes:
         a = db.session.get(Article, lk.article_id)
         if not a:
@@ -215,6 +216,9 @@ def notify_chapters() -> dict:
         new = [c for c in Article.query.filter(Article.follows_id == root.id, Article.id != a.id).order_by(Article.published.asc()).all()
                if chapter_time(c) > after]
         if not new:
+            continue
+        if (lk.user_id, root.id) in told:
+            lk.notified_at = datetime.utcnow()  # a second heart on the same thread: already told, don't email again
             continue
         user = db.session.get(User, lk.user_id)
         if not user or not user.email:
@@ -235,6 +239,8 @@ def notify_chapters() -> dict:
             for c in new) + f"\n\nEvery story you follow: {SITE}/me"
         if svc.send_email(user.email, f"Next chapter: {rh}"[:120], html, text_content=text):
             lk.notified_at = datetime.utcnow()
+            told.add((lk.user_id, root.id))
+            db.session.commit()  # save as we go, so a crash later in the loop can't make us resend
             sent += 1
         else:
             failed += 1
