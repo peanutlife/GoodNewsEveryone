@@ -41,6 +41,42 @@ def read_signin_token(token: str) -> str | None:
         return None
 
 
+# Sign-in links go to any address typed in, so bots use the form to fire mail at strangers.
+# Per-process limits (each gunicorn worker keeps its own): one link per address per 10 minutes,
+# 5 per IP per hour, and a daily ceiling for the whole process.
+_SENT_TO: dict[str, datetime] = {}
+_SENT_FROM: dict[str, list[datetime]] = {}
+_DAY_COUNT = {"day": None, "n": 0}
+SIGNIN_DAILY_CAP = int(os.environ.get("PEANUT_SIGNIN_DAILY_CAP", "100"))
+
+
+def _client_ip() -> str:
+    fwd = request.headers.get("X-Forwarded-For", "")
+    return (fwd.split(",")[0].strip() if fwd else request.remote_addr) or "?"
+
+
+def _signin_allowed(email: str, ip: str) -> bool:
+    now = datetime.utcnow()
+    if _DAY_COUNT["day"] != now.date():
+        _DAY_COUNT.update(day=now.date(), n=0)
+        _SENT_TO.clear()
+        _SENT_FROM.clear()
+    if _DAY_COUNT["n"] >= SIGNIN_DAILY_CAP:
+        return False
+    last = _SENT_TO.get(email)
+    if last and now - last < timedelta(minutes=10):
+        return False
+    recent = [t for t in _SENT_FROM.get(ip, []) if now - t < timedelta(hours=1)]
+    if len(recent) >= 5:
+        _SENT_FROM[ip] = recent
+        return False
+    recent.append(now)
+    _SENT_FROM[ip] = recent
+    _SENT_TO[email] = now
+    _DAY_COUNT["n"] += 1
+    return True
+
+
 def _mail_ready() -> bool:
     return bool(os.environ.get("MAIL_USERNAME") and os.environ.get("MAIL_PASSWORD"))
 
@@ -85,16 +121,22 @@ def signin():
         return redirect(url_for("account.me"))
     if request.method == "POST":
         email = (request.form.get("email") or "").strip().lower()
+        sent_page = render_template("site/message.html", title="Check your email 📬",
+                                    body=f"We sent a sign-in link to {email}. It works for 30 minutes. You can close this tab.")
+        if request.form.get("website"):  # bots fill in every field; people never see this one
+            return sent_page
         if not _EMAIL_RE.match(email):
             flash("That doesn't look like an email address.", "danger")
             return redirect(url_for("account.signin"))
         if not _mail_ready():
             flash("Sign-in links aren't switched on yet. The mail server still needs to be set up.", "danger")
             return redirect(url_for("account.signin"))
+        if not _signin_allowed(email, _client_ip()):
+            logger.warning("Sign-in link refused by rate limit (ip %s)", _client_ip())
+            return sent_page  # same page either way, so bots learn nothing
         link = url_for("account.signin_token", token=make_signin_token(email), _external=True)
         if send_signin_link(email, link):
-            return render_template("site/message.html", title="Check your email 📬",
-                                   body=f"We sent a sign-in link to {email}. It works for 30 minutes. You can close this tab.")
+            return sent_page
         flash("We couldn't send the email just now. Please try again in a few minutes.", "danger")
         return redirect(url_for("account.signin"))
     return render_template("site/signin.html")

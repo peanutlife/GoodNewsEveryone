@@ -1034,3 +1034,34 @@ def test_language_editions(client, app, monkeypatch):
     assert "es-hint" not in client.get("/?edition=global", headers={"Accept-Language": "en-GB"}).data.decode()
     sm = client.get("/sitemap.xml").data.decode()
     assert "/es</loc>" in sm and "/hi</loc>" in sm
+
+
+def test_mail_master_switch_blocks_every_send(monkeypatch):
+    from types import SimpleNamespace
+    from src.email_service import EmailService
+    monkeypatch.setenv("PEANUT_MAIL", "0")
+    cfg = SimpleNamespace(MAIL_SERVER="smtp.invalid", MAIL_PORT=587, MAIL_USE_TLS=True,
+                          MAIL_USERNAME="u", MAIL_PASSWORD="p", MAIL_DEFAULT_SENDER="a@b.c")
+    svc = EmailService(cfg)
+    assert svc.send_email("x@example.com", "s", "<p>h</p>") is False
+    assert "PEANUT_MAIL" in svc.last_error
+
+
+def test_signin_form_is_rate_limited_and_bot_trapped(client, monkeypatch):
+    import src.routes.account as acct
+    sent = []
+    monkeypatch.setenv("MAIL_USERNAME", "u")
+    monkeypatch.setenv("MAIL_PASSWORD", "p")
+    monkeypatch.setattr(acct, "send_signin_link", lambda email, link: sent.append(email) or True)
+    acct._SENT_TO.clear(); acct._SENT_FROM.clear(); acct._DAY_COUNT.update(day=None, n=0)
+
+    assert client.post("/signin", data={"email": "bot@example.com", "website": "x"}).status_code == 200
+    assert sent == []  # honeypot filled: nothing sent
+
+    client.post("/signin", data={"email": "a@example.com"})
+    client.post("/signin", data={"email": "a@example.com"})
+    assert sent == ["a@example.com"]  # same address twice in 10 minutes: one email
+
+    for i in range(10):
+        client.post("/signin", data={"email": f"p{i}@example.com"})
+    assert len(sent) == 5  # five per IP per hour

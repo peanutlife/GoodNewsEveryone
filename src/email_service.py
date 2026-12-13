@@ -23,6 +23,12 @@ class EmailService:
 
     def send_email(self, to_email, subject, html_content, text_content=None, unsubscribe_url=None):
         """Send an email (multipart: plain text first, then HTML)."""
+        import os
+        if os.environ.get("PEANUT_MAIL", "1") != "1":
+            # Master switch: PEANUT_MAIL=0 stops every email the site sends (digest, chapters, sign-in links).
+            self.last_error = "mail switched off (PEANUT_MAIL=0)"
+            logger.warning("Mail switched off; not sending to %s", to_email)
+            return False
         try:
             msg = MIMEMultipart('alternative')
             msg['Subject'] = subject
