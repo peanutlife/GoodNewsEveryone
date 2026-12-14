@@ -633,6 +633,14 @@ def initialize_app(app):
                     conn.execute(_sql("ALTER TABLE articles ADD COLUMN IF NOT EXISTS triaged_at TIMESTAMP"))
                     conn.execute(_sql("ALTER TABLE feelings ADD COLUMN IF NOT EXISTS user_id INTEGER"))
                     conn.execute(_sql("CREATE INDEX IF NOT EXISTS ix_articles_triage ON articles (triage)"))
+                    # Story pages: thread chapters and "more from this section" (Search Console 5xx:
+                    # these scanned the whole table, ~20 ms a query, and piled up under crawl bursts).
+                    conn.execute(_sql("CREATE INDEX IF NOT EXISTS ix_articles_follows_id ON articles (follows_id)"))
+                    conn.execute(_sql("CREATE INDEX IF NOT EXISTS ix_articles_section_good_published "
+                                      "ON articles (section, is_good_news, published DESC)"))
+                    conn.execute(_sql("CREATE INDEX IF NOT EXISTS ix_articles_section_good_score "
+                                      "ON articles (section, is_good_news, score DESC)"))
+                    conn.execute(_sql("ANALYZE articles"))
 
             from sqlalchemy import inspect
             inspector = inspect(db.engine)
@@ -719,6 +727,10 @@ def initialize_app(app):
             if _has_req():
                 _g.db_ms = _g.get("db_ms", 0.0) + (time.perf_counter() - context._peanut_t0) * 1000
                 _g.db_n = _g.get("db_n", 0) + 1
+                ms = (time.perf_counter() - context._peanut_t0) * 1000
+                if ms > _g.get("db_slow", (0.0, ""))[0]:
+                    where = " ".join(stmt.split()).partition(" WHERE ")[2][:70] or stmt.split()[0]
+                    _g.db_slow = (ms, where.replace('"', "'"))
 
     @app.before_request
     def _timing_start():
@@ -730,6 +742,8 @@ def initialize_app(app):
             total = (time.perf_counter() - _g.req_t0) * 1000
             resp.headers["Server-Timing"] = (f'db;dur={_g.get("db_ms", 0.0):.1f};desc="{_g.get("db_n", 0)} queries", '
                                              f'app;dur={total:.1f}')
+            if "db_slow" in _g:
+                resp.headers["Server-Timing"] += f', slowq;dur={_g.db_slow[0]:.1f};desc="{_g.db_slow[1]}"'
         return resp
 
     @app.after_request

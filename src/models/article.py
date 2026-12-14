@@ -98,7 +98,7 @@ class Article(db.Model):
     enrichment = db.Column(JSONType)  # headline, one_line, in_short, why_card, why_long, before, now, action, kid_version, keywords
 
     # Follow-ups: later articles that continue this story.
-    follows_id = db.Column(db.String(32), db.ForeignKey("articles.id"), nullable=True)
+    follows_id = db.Column(db.String(32), db.ForeignKey("articles.id"), nullable=True, index=True)
 
     def as_card(self):
         e = self.enrichment or {}
