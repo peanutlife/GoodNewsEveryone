@@ -701,6 +701,37 @@ def initialize_app(app):
     from src.i18n import LANGS as _LANGS, UI as _UI, browser_lang as _browser_lang
     app.jinja_env.globals.update(i18n_langs=_LANGS, i18n_ui=_UI, browser_lang=_browser_lang)
 
+    # Server-Timing: database time, query count and total time on every page, so slow
+    # pages (Search Console logged 5xx under crawl bursts) can be measured from outside.
+    from flask import g as _g, has_request_context as _has_req
+    from sqlalchemy import event as _sa_event
+    from sqlalchemy.engine import Engine as _Engine
+
+    if not getattr(_Engine, "_peanut_timed", False):
+        _Engine._peanut_timed = True
+
+        @_sa_event.listens_for(_Engine, "before_cursor_execute")
+        def _q_start(conn, cursor, stmt, params, context, executemany):
+            context._peanut_t0 = time.perf_counter()
+
+        @_sa_event.listens_for(_Engine, "after_cursor_execute")
+        def _q_end(conn, cursor, stmt, params, context, executemany):
+            if _has_req():
+                _g.db_ms = _g.get("db_ms", 0.0) + (time.perf_counter() - context._peanut_t0) * 1000
+                _g.db_n = _g.get("db_n", 0) + 1
+
+    @app.before_request
+    def _timing_start():
+        _g.req_t0 = time.perf_counter()
+
+    @app.after_request
+    def server_timing(resp):
+        if "req_t0" in _g:
+            total = (time.perf_counter() - _g.req_t0) * 1000
+            resp.headers["Server-Timing"] = (f'db;dur={_g.get("db_ms", 0.0):.1f};desc="{_g.get("db_n", 0)} queries", '
+                                             f'app;dur={total:.1f}')
+        return resp
+
     @app.after_request
     def noindex_legacy_articles(resp):
         """Legacy /article/* pages are superseded by /story/*. They stay reachable and

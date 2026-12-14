@@ -10,6 +10,10 @@ memory. The in-process scheduler is safe with several workers (it takes a
 Postgres advisory lock, see src/scheduler.py).
 
 Flags on the start command (for example `-w 1`) override these values.
+
+NOTE: as of 2026-12-13 Render starts the site with `python src/main.py` (Flask's
+own server), so this file is inert until the start command becomes
+`gunicorn "src.main:create_app()"`.
 """
 import os
 
